@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GlassFlow CRM — Shower Glass Leads, Auto-Reply & Follow-Up Manager</title>
+  <meta name="description" content="Shower glass CRM for Facebook, Instagram, and WhatsApp leads with automated reply templates, price estimator, media library, and daily follow-up reminders." />
+  <meta name="theme-color" content="#0c2a52" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GlassFlow" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f4f7fb;
+      --content: #eaf0f7;
+      --card: #ffffff;
+      --sidebar: #edf2f8;
+      --border: #d5dfec;
+      --card-border: #e1e8f2;
+      --foreground: #0f172a;
+      --muted-foreground: #52627a;
+      --placeholder: #8493a8;
+      --code-foreground: #0c4a6e;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #0369a1;
+      --link: #0284c7;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #0284c7;
+      --chart-2: #0891b2;
+      --chart-3: #d97706;
+      --chart-4: #4f46e5;
+      --chart-5: #16a34a;
+      --chart-6: #64748b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1220;
+        --content: #131c2e;
+        --card: #111a2b;
+        --sidebar: #0e1626;
+        --border: #25334a;
+        --card-border: #1d293d;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --code-foreground: #7dd3fc;
+        --primary: #38bdf8;
+        --primary-foreground: #082f49;
+        --secondary: #1e293b;
+        --secondary-foreground: #f1f5f9;
+        --accent: #7dd3fc;
+        --link: #38bdf8;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --chart-1: #38bdf8;
+        --chart-2: #22d3ee;
+        --chart-3: #f59e0b;
+        --chart-4: #818cf8;
+        --chart-5: #22c55e;
+        --chart-6: #94a3b8;
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Nastaliq Urdu", Tahoma, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[lang="ur"] body {
+      font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.65;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .gf-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .gf-surface {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+    }
+    .gf-input {
+      width: 100%;
+      background: var(--background);
+      border: 1px solid var(--border);
+      color: var(--foreground);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .gf-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .gf-input::placeholder { color: var(--placeholder); }
+    .gf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .gf-btn:active { transform: scale(0.98); }
+    .gf-btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .gf-btn-primary:hover { opacity: 0.9; }
+    .gf-btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+    .gf-btn-secondary:hover { opacity: 0.92; }
+    .gf-btn-ghost {
+      background: transparent;
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .gf-btn-ghost:hover { background: var(--content); }
+    .gf-btn-wa {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .gf-btn-wa:hover { opacity: 0.9; }
+    .gf-btn-danger {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .gf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .badge-overdue {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+    }
+    .badge-today {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+    }
+    .badge-ok {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+    }
+    .badge-info {
+      background: color-mix(in srgb, var(--link) 15%, transparent);
+      color: var(--link);
+    }
+    .badge-neutral {
+      background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
+      color: var(--muted-foreground);
+    }
+    .badge-stage-new { background: color-mix(in srgb, var(--chart-1) 16%, transparent); color: var(--chart-1); }
+    .badge-stage-visit { background: color-mix(in srgb, var(--chart-2) 16%, transparent); color: var(--chart-2); }
+    .badge-stage-quoted { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); }
+    .badge-stage-followup { background: color-mix(in srgb, var(--chart-4) 16%, transparent); color: var(--chart-4); }
+    .badge-stage-confirmed { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); }
+    .badge-stage-installed { background: color-mix(in srgb, var(--chart-5) 16%, transparent); color: var(--chart-5); }
+    .badge-stage-lost { background: color-mix(in srgb, var(--muted-foreground) 16%, transparent); color: var(--muted-foreground); }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover {
+      background: var(--content);
+      color: var(--foreground);
+    }
+    .nav-item.active {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .kanban-col {
+      min-width: 260px;
+      max-width: 280px;
+      flex: 0 0 268px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .gf-toggle {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--border);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+      border: none;
+      padding: 0;
+    }
+    .gf-toggle.on { background: var(--success); }
+    .gf-toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+    .gf-toggle.on::after { transform: translateX(18px); }
+    html[dir="rtl"] .gf-toggle::after { left: auto; right: 3px; }
+    html[dir="rtl"] .gf-toggle.on::after { transform: translateX(-18px); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 55;
+      display: flex;
+      justify-content: flex-end;
+    }
+    html[dir="rtl"] .drawer-backdrop { justify-content: flex-start; }
+    .drawer-panel {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      background: var(--card);
+      border-inline-start: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .chat-bubble-in {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px 12px 12px 4px;
+    }
+    .chat-bubble-out {
+      background: color-mix(in srgb, var(--success) 15%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--success) 32%, var(--border));
+      border-radius: 12px 12px 4px 12px;
+    }
+    header.gf-safe-top {
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+    }
+    #mobile-nav {
+      padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (max-width: 767px) {
+      .mobile-safe-bottom { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-screen">
+
+  <!-- App Shell -->
+  <div class="flex min-h-screen w-full">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex flex-col w-60 shrink-0 bg-[var(--sidebar)] border-inline-end border-[var(--border)] p-4 sticky top-0 h-screen">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 pb-4 mb-3 border-b border-[var(--card-border)]">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"/>
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <line x1="15.5" y1="10" x2="15.5" y2="14"/>
+            <path d="M5 7l4-4"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold leading-tight truncate" id="brand-name-sidebar">GlassFlow CRM</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate" id="brand-sub-sidebar">Shower Glass Manager</div>
+        </div>
+      </div>
+
+      <!-- Primary CTA -->
+      <button onclick="openAddLeadModal()" class="gf-btn gf-btn-primary w-full mb-4">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span data-i18n="addLead">New Lead</span>
+      </button>
+
+      <!-- Navigation -->
+      <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
+
+      <!-- Language & Status Footer -->
+      <div class="pt-3 mt-3 border-t border-[var(--card-border)] space-y-2.5">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]" data-i18n="language">Language</span>
+          <div class="flex rounded-lg border border-[var(--border)] overflow-hidden">
+            <button id="lang-en-btn" onclick="setLang('en')" class="px-2.5 py-1 text-xs font-medium cursor-pointer">EN</button>
+            <button id="lang-ur-btn" onclick="setLang('ur')" class="px-2.5 py-1 text-xs font-medium cursor-pointer">اردو</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span data-i18n="autoReply">Auto-Reply</span>
+          <span id="sidebar-auto-status" class="gf-badge badge-ok">ON</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="gf-safe-top sticky top-0 z-30 bg-[var(--background)]/95 backdrop-blur border-b border-[var(--border)] px-4 md:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Mobile brand icon -->
+          <div class="md:hidden w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="3" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="page-title" class="text-base md:text-lg font-bold leading-tight truncate">Today's Follow-ups</h1>
+            <p id="page-subtitle" class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">Never miss a Facebook, Instagram, or WhatsApp customer again.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Mobile lang switcher -->
+          <button onclick="setLang(state.lang === 'en' ? 'ur' : 'en')" class="md:hidden gf-btn gf-btn-ghost px-2.5 py-1.5 text-xs" id="mobile-lang-btn">اردو</button>
+          <!-- Quick quote button -->
+          <button onclick="openQuoteCalculatorModal()" class="gf-btn gf-btn-ghost hidden sm:inline-flex">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/>
+            </svg>
+            <span data-i18n="quickPrice">Price Calculator</span>
+          </button>
+          <!-- Add Lead -->
+          <button onclick="openAddLeadModal()" class="gf-btn gf-btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span class="hidden sm:inline" data-i18n="addLead">New Lead</span>
+            <span class="sm:hidden" data-i18n="addShort">Add</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Demo Notice Banner -->
+      <div id="demo-banner" class="hidden px-4 md:px-6 pt-3">
+        <div class="gf-surface px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="gf-badge badge-info" data-i18n="sampleDataBadge">Sample Data</span>
+            <span class="text-[var(--muted-foreground)]" data-i18n="sampleDataDesc">Showing realistic shower glass leads so you can test every feature. Clear them anytime to start fresh.</span>
+          </div>
+          <button onclick="confirmClearDemo()" class="gf-btn gf-btn-ghost py-1 px-2.5 text-xs" data-i18n="clearSample">Clear Sample Data</button>
+        </div>
+      </div>
+
+      <!-- View Container -->
+      <main id="app-main" class="flex-1 p-4 md:p-6 mobile-safe-bottom max-w-[1400px] w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--card)] border-t border-[var(--border)] flex items-center justify-around px-1 py-1.5"></nav>
+
+  <!-- Modal / Drawer Roots -->
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-70 flex flex-col gap-2 pointer-events-none w-[92%] max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & LOCALIZATION
+    // =========================================================================
+    const STORAGE_KEY = 'glassflow_crm_v1';
+
+    const STAGES = [
+      { id: 'new', badgeClass: 'badge-stage-new', colorVar: '--chart-1' },
+      { id: 'visit', badgeClass: 'badge-stage-visit', colorVar: '--chart-2' },
+      { id: 'quoted', badgeClass: 'badge-stage-quoted', colorVar: '--warning' },
+      { id: 'followup', badgeClass: 'badge-stage-followup', colorVar: '--chart-4' },
+      { id: 'confirmed', badgeClass: 'badge-stage-confirmed', colorVar: '--success' },
+      { id: 'installed', badgeClass: 'badge-stage-installed', colorVar: '--chart-5' },
+      { id: 'lost', badgeClass: 'badge-stage-lost', colorVar: '--muted-foreground' },
+    ];
+
+    const SOURCES = ['Facebook', 'Instagram', 'WhatsApp', 'Referral', 'Walk-in'];
+    const GLASS_TYPES = [
+      { id: 'sliding', baseSqm: 520, minPrice: 1100 },
+      { id: 'hinged', baseSqm: 480, minPrice: 950 },
+      { id: 'fixed', baseSqm: 360, minPrice: 650 },
+      { id: 'walkin', baseSqm: 430, minPrice: 850 },
+      { id: 'lshape', baseSqm: 580, minPrice: 1450 },
+      { id: 'bifold', baseSqm: 620, minPrice: 1500 },
+      { id: 'mirror', baseSqm: 290, minPrice: 450 },
+    ];
+    const GLASS_FINISHES = [
+      { id: 'clear10', extraSqm: 0 },
+      { id: 'clear8', extraSqm: -40 },
+      { id: 'frosted', extraSqm: 70 },
+      { id: 'bronze', extraSqm: 85 },
+      { id: 'fluted', extraSqm: 140 },
+      { id: 'lowiron', extraSqm: 110 },
+    ];
+    const HARDWARE_COLORS = [
+      { id: 'matte_black', extraFlat: 150 },
+      { id: 'chrome', extraFlat: 0 },
+      { id: 'brushed_gold', extraFlat: 250 },
+      { id: 'brushed_nickel', extraFlat: 120 },
+      { id: 'rose_gold', extraFlat: 250 },
+    ];
+
+    const I18N = {
+      en: {
+        appSub: 'Shower Glass Manager',
+        addLead: 'New Lead',
+        addShort: 'Add',
+        language: 'Language',
+        autoReply: 'Auto-Reply',
+        quickPrice: 'Price Calculator',
+        sampleDataBadge: 'Sample Data',
+        sampleDataDesc: 'Showing realistic shower glass leads so you can test every feature. Clear them anytime to start fresh.',
+        clearSample: 'Clear Sample Data',
+        navToday: 'Follow-ups',
+        navLeads: 'All Leads',
+        navPipeline: 'Pipeline',
+        navAuto: 'Auto-Reply',
+        navReports: 'Reports',
+        navSettings: 'Settings',
+        titleToday: "Today's Follow-ups",
+        subToday: 'Call or WhatsApp pending customers before they go cold.',
+        titleLeads: 'All Customers & Leads',
+        subLeads: 'Search, filter, and manage every Facebook, Instagram & WhatsApp inquiry.',
+        titlePipeline: 'Order Pipeline',
+        subPipeline: 'Move customers smoothly from first message to installation.',
+        titleAuto: 'Auto-Reply & Follow-Up Bot',
+        subAuto: 'Configure welcome photos/videos, auto price calculator, location request & drip follow-ups.',
+        titleReports: 'Business Reports',
+        subReports: 'Track which ads bring real confirmed orders and total revenue.',
+        titleSettings: 'Settings & Backup',
+        subSettings: 'Business info, message templates, currency, and safe backups.',
+        stage_new: 'New Inquiry',
+        stage_visit: 'Site Visit',
+        stage_quoted: 'Quoted',
+        stage_followup: 'Follow-up',
+        stage_confirmed: 'Confirmed',
+        stage_installed: 'Installed',
+        stage_lost: 'Lost / Cold',
+        type_sliding: 'Sliding Shower Door',
+        type_hinged: 'Frameless Hinged Door',
+        type_fixed: 'Fixed Glass Partition',
+        type_walkin: 'Walk-in Enclosure',
+        type_lshape: 'L-Shape Corner Enclosure',
+        type_bifold: 'Bi-Fold / Folding Door',
+        type_mirror: 'LED / Custom Mirror',
+        fin_clear10: '10mm Clear Tempered',
+        fin_clear8: '8mm Clear Tempered',
+        fin_frosted: '10mm Frosted / Acid Etched',
+        fin_bronze: '10mm Bronze / Smoked Grey',
+        fin_fluted: '10mm Fluted / Reeded',
+        fin_lowiron: '10mm Low-Iron Ultra Clear',
+        hw_matte_black: 'Matte Black',
+        hw_chrome: 'Polished Chrome',
+        hw_brushed_gold: 'Brushed Gold',
+        hw_brushed_nickel: 'Brushed Nickel',
+        hw_rose_gold: 'Rose Gold',
+        overdue: 'Overdue',
+        dueToday: 'Due Today',
+        upcoming: 'Upcoming',
+        noFollowups: 'You are all caught up! No pending follow-ups in this filter.',
+        sendWhatsApp: 'WhatsApp',
+        call: 'Call',
+        snooze2d: '+2 Days',
+        tomorrow: 'Tomorrow',
+        nextWeek: '+7 Days',
+        viewDetails: 'Details',
+        autoQueueTitle: '1-Click Auto Follow-Up Queue',
+        autoQueueDesc: 'Customers below are due for their scheduled follow-up step. Click Send to open WhatsApp pre-filled with the right message, photo/video links & auto-log it.',
+        searchPlaceholder: 'Search name, phone, area, or glass type...',
+        allSources: 'All Sources',
+        allStages: 'All Stages',
+        totalLeads: 'Total Leads',
+        overdueCount: 'Overdue',
+        dueTodayCount: 'Due Today',
+        quotedPipeline: 'Quoted Value',
+        confirmedRev: 'Confirmed Sales',
+        balanceDue: 'Balance Due',
+        conversionRate: 'Win Rate',
+        name: 'Customer Name',
+        phone: 'Phone / WhatsApp',
+        source: 'Source',
+        area: 'Location / Area',
+        glassType: 'Glass Type',
+        finish: 'Glass Finish',
+        hardware: 'Hardware Color',
+        widthCm: 'Width (cm)',
+        heightCm: 'Height (cm)',
+        quoteAmount: 'Quote Amount',
+        depositPaid: 'Deposit Paid',
+        visitDate: 'Site Visit Date',
+        followupDate: 'Next Follow-up',
+        stage: 'Status / Stage',
+        notes: 'Notes / Customer Request',
+        save: 'Save',
+        cancel: 'Cancel',
+        delete: 'Delete',
+        close: 'Close',
+        smartPaste: 'Quick Paste from WhatsApp / IG',
+        smartPasteHint: 'Paste raw message like "Ahmed 0501234567 JVC sliding 150x200 matte black" — we auto-fill phone, size & type.',
+        parseBtn: 'Auto-Fill',
+        activityLog: 'Activity & Follow-up Log',
+        addNote: 'Add quick note (e.g. asked to call at 6pm)...',
+        logNote: 'Add Note',
+        waTemplates: 'WhatsApp Quick Messages',
+        copyQuote: 'Copy Quote',
+        openWA: 'Send on WhatsApp',
+        exportCSV: 'Export CSV (Excel)',
+        exportJSON: 'Download Backup (JSON)',
+        importJSON: 'Restore Backup',
+        loadDemo: 'Load Sample Data',
+        clearAll: 'Clear All Leads',
+        businessName: 'Business Name',
+        ownerPhone: 'Owner WhatsApp',
+        currency: 'Currency',
+        countryCode: 'Default Country Code',
+        saveSettings: 'Save Settings',
+        savedToast: 'Saved successfully',
+        copiedToast: 'Copied to clipboard',
+        deletedToast: 'Lead deleted',
+        loggedWaToast: 'Opened WhatsApp & logged follow-up',
+        rescheduledToast: 'Follow-up date updated',
+        autoHonestTitle: 'How 24/7 Automatic Messaging Works',
+        autoHonestDesc: 'Everything below is live for testing, auto-quoting, media links, and 1-click WhatsApp sending with zero ban risk. To run 100% hands-free 24/7 replies in the background when customers message Facebook, Instagram, or WhatsApp, connect Meta Cloud API below (your server webhook uses this exact config).',
+        welcomeBotTitle: 'Welcome Auto-Reply (First Message)',
+        mediaLibraryTitle: 'Photos & Videos Auto-Send Pack',
+        mediaLibraryDesc: 'Add your shower glass photos, installation videos, or PDF catalogue links. They are automatically included in first replies and quotes.',
+        addMedia: 'Add Photo / Video',
+        rateCardTitle: 'Auto Price Estimator (Rate Card)',
+        rateCardDesc: 'Used by both the auto-reply bot and your quick calculator to give instant price estimates per m².',
+        sequenceTitle: 'Automatic Follow-Up Sequence',
+        sequenceDesc: 'Stop customers from going cold. Schedule follow-ups automatically after the first message or quote.',
+        simulatorTitle: 'Live Auto-Reply Bot Simulator',
+        simulatorDesc: 'Test what a customer sees when they message your ad asking for price, photos, or video.',
+        metaApiTitle: 'Meta Cloud API Connector (For 24/7 Background Mode)',
+        copyWebhookConfig: 'Copy Bot Config JSON',
+        downloadServerKit: 'Download Config JSON',
+        duplicateWarn: 'A lead with this phone number already exists:',
+        openExisting: 'Open',
+        markDone: 'Done (+3d)',
+        edit: 'Edit',
+        confirmTitle: 'Are you sure?',
+        confirmBtn: 'Yes, Proceed',
+        noLeadsFound: 'No customers match your filters.',
+        leadsBySource: 'Leads & Confirmed Orders by Source',
+        pipelineBreakdown: 'Pipeline Funnel by Stage',
+        recentActivity: 'Monthly Snapshot',
+        estPrice: 'Estimated Price',
+        calcApply: 'Use in New Lead',
+        stepLabel: 'Step',
+        askLocationTag: 'Asks for Location',
+        includesMediaTag: 'Includes Photos & Video',
+        includesPriceTag: 'Includes Auto Price',
+        noMedia: 'No media items yet.',
+        todayBtn: 'Today',
+        plus3d: '+3 Days',
+        balance: 'Balance',
+        deposit: 'Deposit',
+        quote: 'Quote',
+        size: 'Size',
+        leadSaved: 'Customer saved',
+        daysOverdue: 'd overdue',
+        dueInDays: 'In',
+        daysShort: 'd',
+      },
+      ur: {
+        appSub: 'شاور گلاس لیڈ اور فالو اپ مینیجر',
+        addLead: 'نیا کسٹمر',
+        addShort: 'نیا',
+        language: 'زبان',
+        autoReply: 'آٹو ریپلائی',
+        quickPrice: 'قیمت کیلکولیٹر',
+        sampleDataBadge: 'ڈیمو ڈیٹا',
+        sampleDataDesc: 'ابھی نمونے کے کسٹمرز شامل ہیں تاکہ آپ ہر فیچر دیکھ سکیں۔ جب چاہیں صاف کر کے نیا ڈیٹا شروع کریں۔',
+        clearSample: 'ڈیمو ڈیٹا صاف کریں',
+        navToday: 'آج کے فالو اپ',
+        navLeads: 'تمام کسٹمرز',
+        navPipeline: 'آرڈر پائپ لائن',
+        navAuto: 'آٹو ریپلائی بوٹ',
+        navReports: 'رپورٹس',
+        navSettings: 'سیٹنگز اور بیک اپ',
+        titleToday: 'آج کے فالو اپ',
+        subToday: 'کسی کسٹمر کو بھولنے نہ دیں — فوری کال یا واٹس ایپ کریں۔',
+        titleLeads: 'تمام کسٹمرز اور انکوائریز',
+        subLeads: 'فیس بک، انسٹاگرام اور واٹس ایپ کے تمام میسجز ایک جگہ تلاش اور مینیج کریں۔',
+        titlePipeline: 'آرڈر پائپ لائن',
+        subPipeline: 'ہر کسٹمر کو پہلے میسج سے انسٹالیشن تک آسانی سے ٹریک کریں۔',
+        titleAuto: 'آٹو ریپلائی اور آٹو فالو اپ سیٹ اپ',
+        subAuto: 'ویلکم فوٹو/ویڈیو، خودکار قیمت کیلکولیٹر، لوکیشن میسج اور فالو اپ سیکوئنس سیٹ کریں۔',
+        titleReports: 'کاروباری رپورٹس',
+        subReports: 'دیکھیں کس ایڈ سے سب سے زیادہ کنفرم آرڈر اور سیل ہو رہی ہے۔',
+        titleSettings: 'سیٹنگز اور بیک اپ',
+        subSettings: 'بزنس کی معلومات، واٹس ایپ ٹیمپلیٹس، کرنسی اور محفوظ بیک اپ۔',
+        stage_new: 'نیا میسج',
+        stage_visit: 'سائٹ وزٹ / پیمائش',
+        stage_quoted: 'کوٹیشن بھیجی',
+        stage_followup: 'فالو اپ جاری',
+        stage_confirmed: 'آرڈر کنفرم',
+        stage_installed: 'انسٹال مکمل',
+        stage_lost: 'کینسل / سرد',
+        type_sliding: 'سلائیڈنگ شاور ڈور',
+        type_hinged: 'فریم لیس ہنجڈ ڈور',
+        type_fixed: 'فکسڈ گلاس پارٹیشن',
+        type_walkin: 'واک ان انکلوژر',
+        type_lshape: 'ایل شیپ کارنر انکلوژر',
+        type_bifold: 'فولڈنگ / بائی فولڈ ڈور',
+        type_mirror: 'ایل ای ڈی / مرر',
+        fin_clear10: '10mm کلیئر ٹیمپرڈ',
+        fin_clear8: '8mm کلیئر ٹیمپرڈ',
+        fin_frosted: '10mm فراسٹڈ گلاس',
+        fin_bronze: '10mm برونز / اسموک گرے',
+        fin_fluted: '10mm فلوٹڈ / ریڈڈ گلاس',
+        fin_lowiron: '10mm لو آئرن الٹرا کلیئر',
+        hw_matte_black: 'میٹ بلیک',
+        hw_chrome: 'کروم',
+        hw_brushed_gold: 'برشڈ گولڈ',
+        hw_brushed_nickel: 'برشڈ نکل',
+        hw_rose_gold: 'روز گولڈ',
+        overdue: 'تاخیر شدہ',
+        dueToday: 'آج کرنا ہے',
+        upcoming: 'آنے والے دن',
+        noFollowups: 'شاباش! اس فلٹر میں کوئی فالو اپ باقی نہیں۔',
+        sendWhatsApp: 'واٹس ایپ',
+        call: 'کال',
+        snooze2d: '+2 دن',
+        tomorrow: 'کل',
+        nextWeek: '+7 دن',
+        viewDetails: 'تفصیل',
+        autoQueueTitle: '1-کلک خودکار فالو اپ کیو',
+        autoQueueDesc: 'نیچے دیے گئے کسٹمرز کا اگلا فالو اپ وقت آ چکا ہے۔ کلک کریں تو تیار میسج اور فوٹو/ویڈیو لنکس کے ساتھ واٹس ایپ کھل جائے گا۔',
+        searchPlaceholder: 'نام، نمبر، علاقہ یا گلاس قسم تلاش کریں...',
+        allSources: 'تمام پلیٹ فارمز',
+        allStages: 'تمام اسٹیٹس',
+        totalLeads: 'کل کسٹمرز',
+        overdueCount: 'تاخیر شدہ',
+        dueTodayCount: 'آج کے فالو اپ',
+        quotedPipeline: 'کوٹیشن ویلیو',
+        confirmedRev: 'کنفرم سیل',
+        balanceDue: 'بقایا رقم',
+        conversionRate: 'کنفرم ریٹ',
+        name: 'کسٹمر کا نام',
+        phone: 'فون / واٹس ایپ نمبر',
+        source: 'کہاں سے آیا',
+        area: 'لوکیشن / علاقہ',
+        glassType: 'گلاس کی قسم',
+        finish: 'گلاس فنش',
+        hardware: 'ہارڈویئر کلر',
+        widthCm: 'چوڑائی (cm)',
+        heightCm: 'اونچائی (cm)',
+        quoteAmount: 'کوٹیشن رقم',
+        depositPaid: 'ایڈوانس / ڈپازٹ',
+        visitDate: 'سائٹ وزٹ تاریخ',
+        followupDate: 'اگلا فالو اپ',
+        stage: 'اسٹیٹس',
+        notes: 'نوٹس / کسٹمر کی ڈیمانڈ',
+        save: 'محفوظ کریں',
+        cancel: 'کینسل',
+        delete: 'ڈیلیٹ',
+        close: 'بند کریں',
+        smartPaste: 'واٹس ایپ / انسٹاگرام میسج پیسٹ کریں',
+        smartPasteHint: 'کوئی بھی میسج پیسٹ کریں جیسے "Ahmed 0501234567 JVC sliding 150x200 black" — نمبر اور سائز خود بھر جائے گا۔',
+        parseBtn: 'خود بھریں',
+        activityLog: 'بات چیت اور فالو اپ ریکارڈ',
+        addNote: 'نیا نوٹ لکھیں (مثلاً: شام 6 بجے کال کرنی ہے)...',
+        logNote: 'نوٹ شامل کریں',
+        waTemplates: 'تیار واٹس ایپ میسجز',
+        copyQuote: 'کوٹیشن کاپی کریں',
+        openWA: 'واٹس ایپ پر بھیجیں',
+        exportCSV: 'ایکسسل / CSV ڈاؤنلوڈ',
+        exportJSON: 'بیک اپ ڈاؤنلوڈ (JSON)',
+        importJSON: 'بیک اپ واپس لوڈ کریں',
+        loadDemo: 'ڈیمو ڈیٹا لوڈ کریں',
+        clearAll: 'تمام ڈیٹا صاف کریں',
+        businessName: 'بزنس کا نام',
+        ownerPhone: 'آپ کا واٹس ایپ نمبر',
+        currency: 'کرنسی',
+        countryCode: 'کنٹری کوڈ',
+        saveSettings: 'سیٹنگز محفوظ کریں',
+        savedToast: 'محفوظ ہو گیا',
+        copiedToast: 'کاپی ہو گیا',
+        deletedToast: 'کسٹمر ڈیلیٹ ہو گیا',
+        loggedWaToast: 'واٹس ایپ کھل گیا اور فالو اپ درج ہو گیا',
+        rescheduledToast: 'اگلا فالو اپ اپڈیٹ ہو گیا',
+        autoHonestTitle: '24/7 مکمل خودکار میسجنگ کیسے چلے گی؟',
+        autoHonestDesc: 'اس ایپ میں آٹو ریپلائی، فوٹو/ویڈیو لنکس، خودکار قیمت کیلکولیٹر اور 1-کلک فالو اپ ابھی مکمل تیار ہیں۔ اگر آپ چاہتے ہیں کہ آپ کا فون بند ہونے پر بھی واٹس ایپ، فیس بک اور انسٹاگرام پر خود بخود میسج جاتے رہیں تو نیچے Meta Cloud API جوڑنی ہوگی — یہ تمام سیٹنگز اسی API کے مطابق تیار ہیں۔',
+        welcomeBotTitle: 'پہلے میسج کا آٹو ریپلائی',
+        mediaLibraryTitle: 'فوٹو اور ویڈیو پیک (جو سب کو جائے گا)',
+        mediaLibraryDesc: 'اپنی شاور گلاس کی تصاویر، ویڈیوز اور کیٹلاگ لنکس یہاں شامل کریں۔ یہ ویلکم ریپلائی اور کوٹیشن کے ساتھ خود جڑ جائیں گے۔',
+        addMedia: 'فوٹو / ویڈیو شامل کریں',
+        rateCardTitle: 'آٹو پرائس لسٹ (Rate Card)',
+        rateCardDesc: 'اس ریٹ کے حساب سے بوٹ اور کیلکولیٹر خود ہی اندازاً قیمت بتائے گا۔',
+        sequenceTitle: 'خودکار فالو اپ سیکوئنس',
+        sequenceDesc: 'کوئی کسٹمر بھولے نہیں — پہلے میسج یا کوٹیشن کے بعد اگلا میسج خود شیڈول ہوگا۔',
+        simulatorTitle: 'لائیو آٹو ریپلائی ٹیسٹ (Simulator)',
+        simulatorDesc: 'یہاں خود ٹیسٹ کریں کہ جب کسٹمر پرائس، فوٹو یا ویڈیو مانگے گا تو بوٹ کیا جواب دے گا۔',
+        metaApiTitle: 'Meta Cloud API کنیکٹر (24/7 آٹو موڈ)',
+        copyWebhookConfig: 'بوٹ کنفگ کاپی کریں',
+        downloadServerKit: 'کنفگ JSON ڈاؤنلوڈ',
+        duplicateWarn: 'یہ فون نمبر پہلے سے موجود ہے:',
+        openExisting: 'کھولیں',
+        markDone: 'ہو گیا (+3 دن)',
+        edit: 'تبدیل کریں',
+        confirmTitle: 'کیا آپ واقعی یہ کرنا چاہتے ہیں؟',
+        confirmBtn: 'جی ہاں',
+        noLeadsFound: 'کوئی کسٹمر نہیں ملا۔',
+        leadsBySource: 'پلیٹ فارم کے حساب سے لیڈز اور آرڈرز',
+        pipelineBreakdown: 'اسٹیٹس کے حساب سے خلاصہ',
+        recentActivity: 'مختصر کاروباری جائزہ',
+        estPrice: 'اندازاً قیمت',
+        calcApply: 'نئے کسٹمر میں شامل کریں',
+        stepLabel: 'اسٹیپ',
+        askLocationTag: 'لوکیشن مانگتا ہے',
+        includesMediaTag: 'فوٹو اور ویڈیو شامل',
+        includesPriceTag: 'آٹو قیمت شامل',
+        noMedia: 'ابھی کوئی فوٹو/ویڈیو شامل نہیں۔',
+        todayBtn: 'آج',
+        plus3d: '+3 دن',
+        balance: 'بقایا',
+        deposit: 'ایڈوانس',
+        quote: 'کوٹیشن',
+        size: 'سائز',
+        leadSaved: 'کسٹمر محفوظ ہو گیا',
+        daysOverdue: ' دن تاخیر',
+        dueInDays: 'بعد',
+        daysShort: ' دن',
+      }
+    };
+
+    // =========================================================================
+    // DATE & UTILS (Timezone-safe local YYYY-MM-DD)
+    // =========================================================================
+    function toLocalISO(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+    function todayISO() { return toLocalISO(new Date()); }
+    function addDaysISO(baseISO, days) {
+      const parts = (baseISO || todayISO()).split('-').map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      dt.setDate(dt.getDate() + days);
+      return toLocalISO(dt);
+    }
+    function diffDaysFromToday(dateISO) {
+      if (!dateISO) return null;
+      const now = new Date();
+      const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const [y, m, d] = dateISO.split('-').map(Number);
+      const t1 = new Date(y, m - 1, d).getTime();
+      return Math.round((t1 - t0) / 86400000);
+    }
+    function formatDateShort(dateISO) {
+      if (!dateISO) return '—';
+      const [y, m, d] = dateISO.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString(state.lang === 'ur' ? 'en-GB' : 'en-GB', { day: 'numeric', month: 'short' });
+    }
+    function fmtMoney(num) {
+      const val = Number(num || 0);
+      return `${state.settings.currency} ${val.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+    }
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function normalizePhone(raw) {
+      let digits = String(raw || '').replace(/[^\d+]/g, '');
+      if (digits.startsWith('+')) digits = digits.slice(1);
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      const cc = (state.settings.countryCode || '971').replace(/\D/g, '');
+      if (digits.startsWith('0') && digits.length >= 9 && digits.length <= 11) {
+        digits = cc + digits.slice(1);
+      } else if (digits.length === 9 && digits.startsWith('5') && cc === '971') {
+        digits = '971' + digits;
+      }
+      return digits;
+    }
+    function uid() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    // =========================================================================
+    // DEFAULT STATE & SAMPLE DATA
+    // =========================================================================
+    function createDemoLeads() {
+      const today = todayISO();
+      const d = (offset) => addDaysISO(today, offset);
+      return [
+        {
+          id: 'demo_1', isDemo: true,
+          name: 'Rashid Al Maktoum', phone: '050 482 1920', source: 'Instagram',
+          area: 'Dubai Marina', glassType: 'sliding', finish: 'clear10', hardware: 'matte_black',
+          widthCm: 160, heightCm: 200, quoteAmount: 1850, depositPaid: 0,
+          visitDate: d(-4), followupDate: d(-2), stage: 'quoted',
+          notes: 'Saw Instagram reel. Sent quote with matte black track. Waiting for wife approval.',
+          logs: [
+            { ts: d(-4) + ' 11:20', text: 'Auto-reply sent with catalog photos, video & starting price.' },
+            { ts: d(-3) + ' 16:05', text: 'Quote sent: AED 1,850 (160x200cm sliding, 10mm clear, matte black).' }
+          ]
+        },
+        {
+          id: 'demo_2', isDemo: true,
+          name: 'Faisal Mahmood', phone: '055 910 3471', source: 'Facebook',
+          area: 'JVC (District 12)', glassType: 'lshape', finish: 'bronze', hardware: 'brushed_gold',
+          widthCm: 180, heightCm: 200, quoteAmount: 2450, depositPaid: 0,
+          visitDate: d(-3), followupDate: d(-1), stage: 'followup',
+          notes: 'Wants bronze glass L-shape corner for master bath. Asked to follow up after salary day.',
+          logs: [
+            { ts: d(-5) + ' 09:40', text: 'Lead came from Facebook Ad — Bronze Shower Glass.' },
+            { ts: d(-2) + ' 14:15', text: 'Site measurement done & quote shared.' }
+          ]
+        },
+        {
+          id: 'demo_3', isDemo: true,
+          name: 'Sara Khalid', phone: '052 773 8841', source: 'WhatsApp',
+          area: 'Al Barsha 1', glassType: 'fixed', finish: 'fluted', hardware: 'matte_black',
+          widthCm: 110, heightCm: 200, quoteAmount: 1150, depositPaid: 0,
+          visitDate: '', followupDate: d(-3), stage: 'new',
+          notes: 'Asked for fluted glass partition price & video. Location shared, waiting for visit confirmation.',
+          logs: [
+            { ts: d(-3) + ' 19:10', text: 'Customer asked price & video on WhatsApp.' }
+          ]
+        },
+        {
+          id: 'demo_4', isDemo: true,
+          name: 'Omar Hassan', phone: '056 334 5509', source: 'Facebook',
+          area: 'Al Majaz, Sharjah', glassType: 'hinged', finish: 'clear10', hardware: 'chrome',
+          widthCm: 95, heightCm: 200, quoteAmount: 1080, depositPaid: 0,
+          visitDate: d(0), followupDate: d(0), stage: 'visit',
+          notes: 'Site visit confirmed today at 5:00 PM. Building near Corniche.',
+          logs: [
+            { ts: d(-1) + ' 13:00', text: 'Sent site visit confirmation message.' }
+          ]
+        },
+        {
+          id: 'demo_5', isDemo: true,
+          name: 'Bilal Ahmed', phone: '050 612 9084', source: 'Instagram',
+          area: 'Business Bay', glassType: 'sliding', finish: 'frosted', hardware: 'matte_black',
+          widthCm: 150, heightCm: 200, quoteAmount: 1790, depositPaid: 0,
+          visitDate: d(-1), followupDate: d(0), stage: 'quoted',
+          notes: 'Two bathrooms potential! Start with master bath quote first.',
+          logs: [
+            { ts: d(-1) + ' 18:30', text: 'Sent PDF quote & installation video.' }
+          ]
+        },
+        {
+          id: 'demo_6', isDemo: true,
+          name: 'Nadia Al Zaabi', phone: '058 201 6640', source: 'WhatsApp',
+          area: 'Mirdif', glassType: 'walkin', finish: 'lowiron', hardware: 'brushed_gold',
+          widthCm: 130, heightCm: 210, quoteAmount: 1650, depositPaid: 0,
+          visitDate: '', followupDate: d(0), stage: 'new',
+          notes: 'Villa renovation. Wants ultra-clear glass + gold U-channel.',
+          logs: [
+            { ts: d(0) + ' 09:05', text: 'New WhatsApp message received from ad.' }
+          ]
+        },
+        {
+          id: 'demo_7', isDemo: true,
+          name: 'Kamran Siddiqui', phone: '054 881 2290', source: 'Referral',
+          area: 'Dubai Hills', glassType: 'lshape', finish: 'clear10', hardware: 'matte_black',
+          widthCm: 190, heightCm: 210, quoteAmount: 2650, depositPaid: 1300,
+          visitDate: d(-5), followupDate: d(2), stage: 'confirmed',
+          notes: '50% advance received via bank transfer. Glass in tempering factory.',
+          logs: [
+            { ts: d(-2) + ' 15:00', text: 'Order CONFIRMED! Deposit AED 1,300 received.' }
+          ]
+        },
+        {
+          id: 'demo_8', isDemo: true,
+          name: 'Tariq Mansoor', phone: '050 998 4120', source: 'Facebook',
+          area: 'Ajman Corniche', glassType: 'sliding', finish: 'clear10', hardware: 'chrome',
+          widthCm: 140, heightCm: 200, quoteAmount: 1450, depositPaid: 700,
+          visitDate: d(-6), followupDate: d(3), stage: 'confirmed',
+          notes: 'Ready for installation this week. Confirm elevator timing.',
+          logs: [
+            { ts: d(-3) + ' 12:10', text: 'Deposit AED 700 received in cash.' }
+          ]
+        },
+        {
+          id: 'demo_9', isDemo: true,
+          name: 'Hina Farooq', phone: '055 440 7731', source: 'Instagram',
+          area: 'Arjan, Dubai', glassType: 'bifold', finish: 'clear10', hardware: 'brushed_nickel',
+          widthCm: 100, heightCm: 200, quoteAmount: 1580, depositPaid: 1580,
+          visitDate: d(-10), followupDate: '', stage: 'installed',
+          notes: 'Installation completed smoothly. Customer very happy — asked for Google review.',
+          logs: [
+            { ts: d(-1) + ' 17:45', text: 'Installed & final balance collected.' }
+          ]
+        },
+        {
+          id: 'demo_10', isDemo: true,
+          name: 'Waseem Raza', phone: '052 310 5544', source: 'Facebook',
+          area: 'Deira', glassType: 'hinged', finish: 'clear8', hardware: 'chrome',
+          widthCm: 80, heightCm: 195, quoteAmount: 950, depositPaid: 0,
+          visitDate: '', followupDate: d(1), stage: 'visit',
+          notes: 'Needs measurement tomorrow morning before 11 AM.',
+          logs: [
+            { ts: d(-1) + ' 20:00', text: 'Location pin received for Deira apartment.' }
+          ]
+        },
+        {
+          id: 'demo_11', isDemo: true,
+          name: 'Amina Yusuf', phone: '056 710 9023', source: 'WhatsApp',
+          area: 'Abu Dhabi (Khalifa City)', glassType: 'walkin', finish: 'clear10', hardware: 'matte_black',
+          widthCm: 120, heightCm: 200, quoteAmount: 1400, depositPaid: 0,
+          visitDate: '', followupDate: '', stage: 'lost',
+          notes: 'Postponed renovation until next month.',
+          logs: [
+            { ts: d(-4) + ' 10:15', text: 'Marked cold — postponed project.' }
+          ]
+        }
+      ];
+    }
+
+    function defaultState() {
+      return {
+        lang: 'en',
+        activeTab: 'today',
+        leadsView: 'list',
+        todayFilter: 'all',
+        search: '',
+        filterSource: 'all',
+        filterStage: 'all',
+        settings: {
+          businessName: 'Premium Shower Glass',
+          ownerPhone: '+971 50 000 0000',
+          currency: 'AED',
+          countryCode: '971',
+          defaultFollowupDays: 2,
+          metaPhoneId: '',
+          metaWabaId: '',
+          metaWebhookUrl: 'https://your-server.com/webhook/meta',
+          metaVerifyToken: 'glassflow_verify_2026',
+        },
+        automation: {
+          enabled: true,
+          businessHoursOnly: false,
+          askLocation: true,
+          includeMedia: true,
+          includeAutoPrice: true,
+          welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nHere are our latest shower glass designs & installation videos:\n{media_links}\n\n💰 *Starting Prices (10mm Tempered Safety Glass):*\n• Sliding Door: from {currency} 1,100\n• Hinged Frameless Door: from {currency} 950\n• Fixed Partition: from {currency} 650\n• L-Shape Enclosure: from {currency} 1,450\n\nFor an exact quote & *FREE Site Measurement*, please share:\n1️⃣ Your *Location / Area* (or Google Maps pin)\n2️⃣ Approximate bathroom *width* (or a quick photo)\n3️⃣ Preferred color (Matte Black / Gold / Chrome)`,
+          mediaItems: [
+            { id: 'm1', type: 'Video', title: 'Frameless Sliding Shower Installation (30s Reel)', url: 'https://instagram.com/yourpage/sliding-reel' },
+            { id: 'm2', type: 'Photo', title: 'Matte Black & Brushed Gold Gallery (2026)', url: 'https://drive.google.com/your-shower-glass-gallery' },
+            { id: 'm3', type: 'PDF', title: 'Full Shower Glass Design Catalogue & Specs', url: 'https://drive.google.com/your-catalogue-pdf' }
+          ],
+          rateCard: {
+            sliding: { baseSqm: 520, minPrice: 1100 },
+            hinged: { baseSqm: 480, minPrice: 950 },
+            fixed: { baseSqm: 360, minPrice: 650 },
+            walkin: { baseSqm: 430, minPrice: 850 },
+            lshape: { baseSqm: 580, minPrice: 1450 },
+            bifold: { baseSqm: 620, minPrice: 1500 },
+            mirror: { baseSqm: 290, minPrice: 450 },
+          },
+          sequence: [
+            {
+              id: 'seq1', enabled: true, delayHours: 0, label: 'Instant Welcome + Photos + Price + Location',
+              stageTarget: 'new',
+              template: 'welcome'
+            },
+            {
+              id: 'seq2', enabled: true, delayHours: 24, label: 'Day 1 — Check designs & book Free Visit',
+              stageTarget: 'new',
+              template: `Salam {name}! Just checking if you received our shower glass photos & video 😊\n\nIf you share your *location* and a quick photo of your bathroom, we can give you an exact price or arrange a *free site measurement* this week!`
+            },
+            {
+              id: 'seq3', enabled: true, delayHours: 72, label: 'Day 3 — Quote Follow-up Reminder',
+              stageTarget: 'quoted',
+              template: `Salam {name}, hope you're doing well! Following up on your shower glass quotation ({type}, {size}) of *{amount}*.\n\nDo you have any questions about the glass thickness, warranty, or installation slot? Happy to help!`
+            },
+            {
+              id: 'seq4', enabled: false, delayHours: 168, label: 'Day 7 — Polite Final Check-in',
+              stageTarget: 'followup',
+              template: `Hi {name}, we're finalizing our installation schedule for {area} this week. Let us know if you'd still like to proceed with your {type} shower glass ({amount}) so we can reserve your slot! ✨`
+            }
+          ]
+        },
+        templates: [
+          {
+            id: 'tpl_welcome',
+            name: 'Welcome + Photos + Ask Location',
+            body: `Salam {name}! Thank you for contacting {business} ✨\n\nHere are our latest shower glass photos & installation videos:\n{media_links}\n\nTo share an exact quote & book a *free measurement*, please send:\n📍 Your Location / Area\n📐 Approximate size or bathroom photo\n🎨 Hardware color (Matte Black / Gold / Chrome)`
+          },
+          {
+            id: 'tpl_visit',
+            name: 'Confirm Site Visit / Measurement',
+            body: `Salam {name}, confirming our free site visit & laser measurement at *{area}* on *{visit_date}*.\nPlease reply YES or send your exact building / villa location pin. Thank you!`
+          },
+          {
+            id: 'tpl_quote',
+            name: 'Send Official Quotation',
+            body: `Salam {name}, thank you for the visit!\n\n*Quotation — {business}*\n• Style: {type}\n• Glass: {finish}\n• Hardware: {hardware}\n• Size: {size}\n• Total Price: *{amount}* (incl. supply & installation)\n\n50% advance to start glass tempering. Delivery & installation in 4–6 working days. Reply to confirm your slot!`
+          },
+          {
+            id: 'tpl_followup',
+            name: 'Gentle Quote Follow-up',
+            body: `Salam {name}! Just following up on your shower glass quote (*{amount}* for {type}). Let us know if you have any questions or would like to confirm installation for {area}. 😊`
+          },
+          {
+            id: 'tpl_confirm',
+            name: 'Order & Deposit Confirmed',
+            body: `Thank you {name}! Your order for *{type}* ({size}) is CONFIRMED ✅\n• Total: {amount}\n• Deposit Received: {deposit}\n• Balance on Installation: {balance}\n\nWe will notify you once your tempered glass is ready for installation!`
+          },
+          {
+            id: 'tpl_urdu',
+            name: 'Urdu / Roman Urdu Follow-up',
+            body: `Salam {name} bhai/madam! Aap ne shower glass ({type}) ke baare mein poochha tha ({amount}). Agar koi sawal ho ya free site measurement schedule karni ho to please apni location bhej dein. Shukriya! — {business}`
+          }
+        ],
+        leads: createDemoLeads(),
+        simMessages: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          settings: { ...base.settings, ...(parsed.settings || {}) },
+          automation: {
+            ...base.automation,
+            ...(parsed.automation || {}),
+            rateCard: { ...base.automation.rateCard, ...((parsed.automation && parsed.automation.rateCard) || {}) },
+            mediaItems: Array.isArray(parsed.automation?.mediaItems) ? parsed.automation.mediaItems : base.automation.mediaItems,
+            sequence: Array.isArray(parsed.automation?.sequence) ? parsed.automation.sequence : base.automation.sequence,
+          },
+          templates: Array.isArray(parsed.templates) && parsed.templates.length ? parsed.templates : base.templates,
+          leads: Array.isArray(parsed.leads) ? parsed.leads : base.leads,
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // PRICE CALCULATOR & MESSAGE TEMPLATE ENGINE
+    // =========================================================================
+    function calculateEstimate(glassType, finishId, hardwareId, widthCm, heightCm) {
+      const rate = state.automation.rateCard[glassType] || GLASS_TYPES.find(g => g.id === glassType) || { baseSqm: 480, minPrice: 950 };
+      const fin = GLASS_FINISHES.find(f => f.id === finishId) || { extraSqm: 0 };
+      const hw = HARDWARE_COLORS.find(h => h.id === hardwareId) || { extraFlat: 0 };
+      const w = Math.max(40, Number(widthCm) || 120);
+      const h = Math.max(100, Number(heightCm) || 200);
+      const sqm = (w / 100) * (h / 100);
+      const rawPrice = sqm * (Number(rate.baseSqm) + fin.extraSqm) + hw.extraFlat;
+      const rounded = Math.max(Number(rate.minPrice), Math.round(rawPrice / 10) * 10);
+      return { sqm: sqm.toFixed(2), price: rounded };
+    }
+
+    function mediaLinksText() {
+      if (!state.automation.includeMedia || !state.automation.mediaItems.length) return '';
+      return state.automation.mediaItems.map(m => `• [${m.type}] ${m.title}: ${m.url}`).join('\n');
+    }
+
+    function renderTemplateText(rawText, lead) {
+      const mediaText = mediaLinksText();
+      const amount = lead?.quoteAmount ? fmtMoney(lead.quoteAmount) : (lead?.widthCm ? fmtMoney(calculateEstimate(lead.glassType, lead.finish, lead.hardware, lead.widthCm, lead.heightCm).price) : t('estPrice'));
+      const dep = fmtMoney(lead?.depositPaid || 0);
+      const bal = fmtMoney(Math.max(0, Number(lead?.quoteAmount || 0) - Number(lead?.depositPaid || 0)));
+      const sizeStr = (lead?.widthCm && lead?.heightCm) ? `${lead.widthCm}×${lead.heightCm} cm` : 'TBD';
+      return String(rawText || '')
+        .replace(/\{business\}/g, state.settings.businessName || 'Our Team')
+        .replace(/\{currency\}/g, state.settings.currency || 'AED')
+        .replace(/\{media_links\}/g, mediaText || '(Add photo/video links in Auto-Reply tab)')
+        .replace(/\{name\}/g, lead?.name || 'there')
+        .replace(/\{area\}/g, lead?.area || 'your location')
+        .replace(/\{type\}/g, t('type_' + (lead?.glassType || 'sliding')))
+        .replace(/\{finish\}/g, t('fin_' + (lead?.finish || 'clear10')))
+        .replace(/\{hardware\}/g, t('hw_' + (lead?.hardware || 'matte_black')))
+        .replace(/\{size\}/g, sizeStr)
+        .replace(/\{amount\}/g, amount)
+        .replace(/\{deposit\}/g, dep)
+        .replace(/\{balance\}/g, bal)
+        .replace(/\{visit_date\}/g, lead?.visitDate ? formatDateShort(lead.visitDate) : 'TBD');
+    }
+
+    function openWhatsAppForLead(leadId, text, logLabel) {
+      const lead = state.leads.find(l => l.id === leadId);
+      if (!lead) return;
+      const phoneDigits = normalizePhone(lead.phone);
+      const msg = text || renderTemplateText(state.templates[0].body, lead);
+      const url = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      lead.logs = lead.logs || [];
+      lead.logs.unshift({
+        ts: todayISO() + ' ' + new Date().toTimeString().slice(0, 5),
+        text: logLabel || 'Opened WhatsApp message.'
+      });
+      saveState();
+      showToast(t('loggedWaToast'), 'ok');
+      render();
+      if (currentDrawerLeadId === leadId) openLeadDrawer(leadId);
+    }
+
+    // =========================================================================
+    // TOAST & CONFIRMATION MODAL (No native alert/confirm)
+    // =========================================================================
+    function showToast(msg, kind = 'info') {
+      const root = document.getElementById('toast-root');
+      const el = document.createElement('div');
+      const tone = kind === 'ok' ? 'border-[var(--success)]' : kind === 'err' ? 'border-[var(--error)]' : 'border-[var(--border)]';
+      el.className = `pointer-events-auto bg-[var(--card)] border ${tone} text-[var(--foreground)] shadow-lg rounded-xl px-3.5 py-2.5 text-xs font-medium flex items-center justify-between gap-2`;
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    let confirmCallback = null;
+    function showConfirmModal(message, onYes) {
+      confirmCallback = onYes;
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="gf-card w-full max-w-sm p-5 shadow-2xl space-y-4">
+            <h3 class="text-base font-bold">${esc(t('confirmTitle'))}</h3>
+            <p class="text-sm text-[var(--muted-foreground)]">${esc(message)}</p>
+            <div class="flex items-center justify-end gap-2">
+              <button onclick="closeModal()" class="gf-btn gf-btn-ghost">${esc(t('cancel'))}</button>
+              <button onclick="runConfirmedAction()" class="gf-btn gf-btn-danger">${esc(t('confirmBtn'))}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function runConfirmedAction() {
+      const fn = confirmCallback;
+      confirmCallback = null;
+      closeModal();
+      if (fn) fn();
+    }
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function copyText(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast(t('copiedToast'), 'ok')).catch(() => fallbackCopy(str));
+      } else {
+        fallbackCopy(str);
+      }
+    }
+    function fallbackCopy(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(t('copiedToast'), 'ok'); } catch (e) {}
+      ta.remove();
+    }
+
+    // =========================================================================
+    // ICONS (Clean inline Lucide-style SVGs)
+    // =========================================================================
+    const ICONS = {
+      bell: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+      users: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      kanban: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>`,
+      bot: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16.01"/><line x1="16" y1="16" x2="16" y2="16.01"/></svg>`,
+      chart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+      settings: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+      wa: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`,
+      phone: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      pin: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      search: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+      check: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>`,
+      close: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      send: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
+      plus: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    };
+
+    // =========================================================================
+    // NAVIGATION & STATS
+    // =========================================================================
+    function getStats() {
+      let overdue = 0, dueToday = 0, upcoming = 0, quotedVal = 0, confirmedVal = 0, depositVal = 0, activeCount = 0, wonCount = 0;
+      for (const l of state.leads) {
+        if (l.stage !== 'installed' && l.stage !== 'lost') {
+          activeCount++;
+          const diff = diffDaysFromToday(l.followupDate);
+          if (diff !== null) {
+            if (diff < 0) overdue++;
+            else if (diff === 0) dueToday++;
+            else upcoming++;
+          }
+        }
+        if (['quoted', 'followup', 'visit'].includes(l.stage)) quotedVal += Number(l.quoteAmount || 0);
+        if (l.stage === 'confirmed' || l.stage === 'installed') {
+          wonCount++;
+          confirmedVal += Number(l.quoteAmount || 0);
+          depositVal += Number(l.depositPaid || 0);
+        }
+      }
+      const total = state.leads.length;
+      const winRate = total > 0 ? Math.round((wonCount / total) * 100) : 0;
+      return { total, overdue, dueToday, upcoming, quotedVal, confirmedVal, depositVal, balanceVal: Math.max(0, confirmedVal - depositVal), activeCount, wonCount, winRate };
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+      saveState();
+      render();
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderChrome() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ur' ? 'rtl' : 'ltr';
+
+      document.getElementById('brand-name-sidebar').textContent = state.settings.businessName || 'GlassFlow CRM';
+      document.getElementById('brand-sub-sidebar').textContent = t('appSub');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+
+      const enBtn = document.getElementById('lang-en-btn');
+      const urBtn = document.getElementById('lang-ur-btn');
+      enBtn.className = `px-2.5 py-1 text-xs font-medium cursor-pointer ${state.lang === 'en' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+      urBtn.className = `px-2.5 py-1 text-xs font-medium cursor-pointer ${state.lang === 'ur' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+      document.getElementById('mobile-lang-btn').textContent = state.lang === 'en' ? 'اردو' : 'EN';
+
+      const autoStatus = document.getElementById('sidebar-auto-status');
+      autoStatus.textContent = state.automation.enabled ? 'ON' : 'OFF';
+      autoStatus.className = `gf-badge ${state.automation.enabled ? 'badge-ok' : 'badge-neutral'}`;
+
+      const stats = getStats();
+      const urgentCount = stats.overdue + stats.dueToday;
+
+      const navItems = [
+        { id: 'today', label: t('navToday'), icon: ICONS.bell, badge: urgentCount > 0 ? urgentCount : null, badgeClass: stats.overdue > 0 ? 'badge-overdue' : 'badge-today' },
+        { id: 'leads', label: t('navLeads'), icon: ICONS.users, badge: stats.total || null, badgeClass: 'badge-neutral' },
+        { id: 'pipeline', label: t('navPipeline'), icon: ICONS.kanban },
+        { id: 'auto', label: t('navAuto'), icon: ICONS.bot, badge: state.automation.enabled ? '●' : null, badgeClass: 'badge-ok' },
+        { id: 'reports', label: t('navReports'), icon: ICONS.chart },
+        { id: 'settings', label: t('navSettings'), icon: ICONS.settings },
+      ];
+
+      document.getElementById('desktop-nav').innerHTML = navItems.map(item => `
+        <button onclick="setTab('${item.id}')" class="nav-item ${state.activeTab === item.id ? 'active' : ''}">
+          <span class="flex items-center gap-2.5">${item.icon}<span>${esc(item.label)}</span></span>
+          ${item.badge !== null && item.badge !== undefined ? `<span class="gf-badge ${item.badgeClass} tabular-nums">${esc(item.badge)}</span>` : ''}
+        </button>
+      `).join('');
+
+      document.getElementById('mobile-nav').innerHTML = navItems.slice(0, 6).map(item => `
+        <button onclick="setTab('${item.id}')" class="flex flex-col items-center justify-center gap-0.5 px-1.5 py-1 rounded-lg relative min-w-0 flex-1 ${state.activeTab === item.id ? 'text-[var(--primary)] font-semibold' : 'text-[var(--muted-foreground)]'}">
+          <span class="relative">
+            ${item.icon}
+            ${item.id === 'today' && urgentCount > 0 ? `<span class="absolute -top-1.5 -right-2 px-1 rounded-full text-xs font-bold leading-4 tabular-nums" style="background: var(--error); color: #fff;">${urgentCount}</span>` : ''}
+          </span>
+          <span class="text-xs truncate max-w-full">${esc(item.label.split(' ')[0])}</span>
+        </button>
+      `).join('');
+
+      const titles = {
+        today: [t('titleToday'), t('subToday')],
+        leads: [t('titleLeads'), t('subLeads')],
+        pipeline: [t('titlePipeline'), t('subPipeline')],
+        auto: [t('titleAuto'), t('subAuto')],
+        reports: [t('titleReports'), t('subReports')],
+        settings: [t('titleSettings'), t('subSettings')],
+      };
+      const [h, sub] = titles[state.activeTab] || titles.today;
+      document.getElementById('page-title').textContent = h;
+      document.getElementById('page-subtitle').textContent = sub;
+
+      const hasDemo = state.leads.some(l => l.isDemo);
+      document.getElementById('demo-banner').classList.toggle('hidden', !hasDemo);
+    }
+
+    function sourceBadge(src) {
+      const cls = src === 'WhatsApp' ? 'badge-ok' : src === 'Instagram' ? 'badge-stage-followup' : src === 'Facebook' ? 'badge-info' : 'badge-neutral';
+      return `<span class="gf-badge ${cls}">${esc(src)}</span>`;
+    }
+
+    function stageBadge(stageId) {
+      const st = STAGES.find(s => s.id === stageId) || STAGES[0];
+      return `<span class="gf-badge ${st.badgeClass}">${esc(t('stage_' + st.id))}</span>`;
+    }
+
+    function followupBadge(dateISO, stage) {
+      if (!dateISO || stage === 'installed' || stage === 'lost') return '';
+      const diff = diffDaysFromToday(dateISO);
+      if (diff < 0) return `<span class="gf-badge badge-overdue tabular-nums">${Math.abs(diff)}${t('daysOverdue')}</span>`;
+      if (diff === 0) return `<span class="gf-badge badge-today">${esc(t('dueToday'))}</span>`;
+      return `<span class="gf-badge badge-neutral tabular-nums">${formatDateShort(dateISO)}</span>`;
+    }
+
+    // =========================================================================
+    // VIEW 1: TODAY'S FOLLOW-UPS
+    // =========================================================================
+    function renderTodayView() {
+      const stats = getStats();
+      const activeLeads = state.leads.filter(l => l.stage !== 'installed' && l.stage !== 'lost');
+      const overdueLeads = activeLeads.filter(l => l.followupDate && diffDaysFromToday(l.followupDate) < 0)
+        .sort((a, b) => a.followupDate.localeCompare(b.followupDate));
+      const todayLeads = activeLeads.filter(l => l.followupDate && diffDaysFromToday(l.followupDate) === 0);
+      const upcomingLeads = activeLeads.filter(l => l.followupDate && diffDaysFromToday(l.followupDate) > 0)
+        .sort((a, b) => a.followupDate.localeCompare(b.followupDate));
+
+      const f = state.todayFilter;
+      let list = [];
+      if (f === 'overdue') list = overdueLeads;
+      else if (f === 'today') list = todayLeads;
+      else if (f === 'upcoming') list = upcomingLeads;
+      else list = [...overdueLeads, ...todayLeads, ...upcomingLeads];
+
+      const kpis = `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+          <div class="gf-card p-3.5 cursor-pointer hover:border-[var(--error)] transition" onclick="state.todayFilter='overdue'; render()">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('overdueCount'))}</div>
+            <div class="text-2xl font-bold tabular-nums" style="color: ${stats.overdue > 0 ? 'var(--error)' : 'var(--foreground)'}">${stats.overdue}</div>
+          </div>
+          <div class="gf-card p-3.5 cursor-pointer hover:border-[var(--warning)] transition" onclick="state.todayFilter='today'; render()">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('dueTodayCount'))}</div>
+            <div class="text-2xl font-bold tabular-nums" style="color: ${stats.dueToday > 0 ? 'var(--warning)' : 'var(--foreground)'}">${stats.dueToday}</div>
+          </div>
+          <div class="gf-card p-3.5 cursor-pointer" onclick="setTab('pipeline')">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('quotedPipeline'))}</div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums truncate">${esc(fmtMoney(stats.quotedVal))}</div>
+          </div>
+          <div class="gf-card p-3.5 cursor-pointer" onclick="setTab('reports')">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('confirmedRev'))}</div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums truncate" style="color: var(--success)">${esc(fmtMoney(stats.confirmedVal))}</div>
+          </div>
+        </div>
+      `;
+
+      // Auto-Follow-up Queue Banner
+      const queueCount = overdueLeads.length + todayLeads.length;
+      const autoQueueBanner = queueCount > 0 ? `
+        <div class="gf-card p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[var(--primary)]">${ICONS.bot}</span>
+              <span class="text-sm font-semibold">${esc(t('autoQueueTitle'))}</span>
+              <span class="gf-badge ${stats.overdue > 0 ? 'badge-overdue' : 'badge-today'} tabular-nums">${queueCount}</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">${esc(t('autoQueueDesc'))}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="runNextFollowupInQueue()" class="gf-btn gf-btn-wa">
+              ${ICONS.wa}
+              <span>${state.lang === 'ur' ? 'اگلا میسج بھیجیں' : 'Send Next'}</span>
+            </button>
+            <button onclick="setTab('auto')" class="gf-btn gf-btn-ghost">${esc(t('navAuto'))}</button>
+          </div>
+        </div>
+      ` : '';
+
+      const filterTabs = `
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-3">
+          ${[
+            { id: 'all', label: state.lang === 'ur' ? 'سب' : 'All', count: overdueLeads.length + todayLeads.length + upcomingLeads.length },
+            { id: 'overdue', label: t('overdue'), count: overdueLeads.length },
+            { id: 'today', label: t('dueToday'), count: todayLeads.length },
+            { id: 'upcoming', label: t('upcoming'), count: upcomingLeads.length },
+          ].map(tab => `
+            <button onclick="state.todayFilter='${tab.id}'; render()" class="gf-btn text-xs py-1.5 px-3 ${f === tab.id ? 'gf-btn-primary' : 'gf-btn-ghost'}">
+              <span>${esc(tab.label)}</span>
+              <span class="opacity-80 tabular-nums">(${tab.count})</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      const cards = list.length ? `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          ${list.map(l => renderFollowupCard(l)).join('')}
+        </div>
+      ` : `
+        <div class="gf-card p-10 text-center space-y-2">
+          <div class="text-base font-semibold">${esc(t('noFollowups'))}</div>
+          <button onclick="openAddLeadModal()" class="gf-btn gf-btn-primary mt-2">${ICONS.plus}<span>${esc(t('addLead'))}</span></button>
+        </div>
+      `;
+
+      return kpis + autoQueueBanner + filterTabs + cards;
+    }
+
+    function pickBestFollowupMessage(lead) {
+      if (lead.stage === 'new') {
+        return renderTemplateText(state.automation.welcomeMessage, lead);
+      }
+      if (lead.stage === 'visit') {
+        const tpl = state.templates.find(x => x.id === 'tpl_visit') || state.templates[0];
+        return renderTemplateText(tpl.body, lead);
+      }
+      if (lead.stage === 'quoted' || lead.stage === 'followup') {
+        const tpl = state.templates.find(x => x.id === 'tpl_followup') || state.templates[0];
+        return renderTemplateText(tpl.body, lead);
+      }
+      if (lead.stage === 'confirmed') {
+        const tpl = state.templates.find(x => x.id === 'tpl_confirm') || state.templates[0];
+        return renderTemplateText(tpl.body, lead);
+      }
+      return renderTemplateText(state.templates[0].body, lead);
+    }
+
+    function runNextFollowupInQueue() {
+      const due = state.leads
+        .filter(l => l.stage !== 'installed' && l.stage !== 'lost' && l.followupDate && diffDaysFromToday(l.followupDate) <= 0)
+        .sort((a, b) => a.followupDate.localeCompare(b.followupDate));
+      if (!due.length) {
+        showToast(t('noFollowups'), 'ok');
+        return;
+      }
+      const next = due[0];
+      const msg = pickBestFollowupMessage(next);
+      openWhatsAppForLead(next.id, msg, `Sent auto-queue follow-up (${t('stage_' + next.stage)}).`);
+    }
+
+    function renderFollowupCard(l) {
+      const tel = normalizePhone(l.phone);
+      const quoteStr = l.quoteAmount ? fmtMoney(l.quoteAmount) : '';
+      const bal = Math.max(0, Number(l.quoteAmount || 0) - Number(l.depositPaid || 0));
+      return `
+        <div class="gf-card p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 cursor-pointer" onclick="openLeadDrawer('${l.id}')">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="text-sm font-bold truncate hover:text-[var(--primary)]">${esc(l.name)}</h3>
+                ${followupBadge(l.followupDate, l.stage)}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                ${sourceBadge(l.source)}
+                ${stageBadge(l.stage)}
+                ${l.area ? `<span class="inline-flex items-center gap-1">${ICONS.pin}${esc(l.area)}</span>` : ''}
+              </div>
+            </div>
+            ${quoteStr ? `
+              <div class="text-end shrink-0">
+                <div class="text-sm font-bold tabular-nums">${esc(quoteStr)}</div>
+                ${l.depositPaid > 0 ? `<div class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(t('balance'))}: ${esc(fmtMoney(bal))}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="gf-surface px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium">${esc(t('type_' + l.glassType))} · ${esc(t('hw_' + l.hardware))}${l.widthCm && l.heightCm ? ` · ${l.widthCm}×${l.heightCm}cm` : ''}</span>
+            <span class="text-[var(--muted-foreground)] tabular-nums">${esc(l.phone)}</span>
+          </div>
+
+          ${l.notes ? `<p class="text-xs text-[var(--muted-foreground)] line-clamp-2">${esc(l.notes)}</p>` : ''}
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--card-border)]">
+            <button onclick="openWhatsAppForLead('${l.id}', pickBestFollowupMessage(state.leads.find(x=>x.id==='${l.id}')), 'WhatsApp follow-up sent.')" class="gf-btn gf-btn-wa py-1.5 px-3 text-xs">
+              ${ICONS.wa}<span>${esc(t('sendWhatsApp'))}</span>
+            </button>
+            <a href="tel:+${esc(tel)}" class="gf-btn gf-btn-ghost py-1.5 px-2.5 text-xs">
+              ${ICONS.phone}<span>${esc(t('call'))}</span>
+            </a>
+            <button onclick="rescheduleLead('${l.id}', 2)" class="gf-btn gf-btn-ghost py-1.5 px-2.5 text-xs">${esc(t('snooze2d'))}</button>
+            <button onclick="rescheduleLead('${l.id}', 3)" class="gf-btn gf-btn-ghost py-1.5 px-2.5 text-xs">${ICONS.check}<span>${esc(t('markDone'))}</span></button>
+            <button onclick="openLeadDrawer('${l.id}')" class="gf-btn gf-btn-ghost py-1.5 px-2.5 text-xs ms-auto">${esc(t('viewDetails'))}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function rescheduleLead(leadId, addDays) {
+      const lead = state.leads.find(l => l.id === leadId);
+      if (!lead) return;
+      lead.followupDate = addDaysISO(todayISO(), addDays);
+      lead.logs = lead.logs || [];
+      lead.logs.unshift({
+        ts: todayISO() + ' ' + new Date().toTimeString().slice(0, 5),
+        text: `Follow-up rescheduled to ${formatDateShort(lead.followupDate)}.`
+      });
+      saveState();
+      showToast(t('rescheduledToast'), 'ok');
+      render();
+      if (currentDrawerLeadId === leadId) openLeadDrawer(leadId);
+    }
+
+    // =========================================================================
+    // VIEW 2: ALL LEADS
+    // =========================================================================
+    function getFilteredLeads() {
+      const q = (state.search || '').trim().toLowerCase();
+      return state.leads.filter(l => {
+        if (state.filterSource !== 'all' && l.source !== state.filterSource) return false;
+        if (state.filterStage !== 'all' && l.stage !== state.filterStage) return false;
+        if (!q) return true;
+        const hay = [l.name, l.phone, l.area, t('type_' + l.glassType), t('fin_' + l.finish), l.source, l.notes].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderLeadsView() {
+      const filtered = getFilteredLeads();
+      const filtersBar = `
+        <div class="gf-card p-3 mb-4 flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <span class="absolute top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" style="inset-inline-start: 10px;">${ICONS.search}</span>
+            <input id="lead-search-input" type="text" value="${esc(state.search)}" oninput="state.search=this.value; renderLeadsListOnly()" placeholder="${esc(t('searchPlaceholder'))}" class="gf-input" style="padding-inline-start: 34px;" />
+          </div>
+          <div class="flex gap-2">
+            <select onchange="state.filterSource=this.value; render()" class="gf-input w-auto">
+              <option value="all">${esc(t('allSources'))}</option>
+              ${SOURCES.map(s => `<option value="${s}" ${state.filterSource === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <select onchange="state.filterStage=this.value; render()" class="gf-input w-auto">
+              <option value="all">${esc(t('allStages'))}</option>
+              ${STAGES.map(s => `<option value="${s.id}" ${state.filterStage === s.id ? 'selected' : ''}>${esc(t('stage_' + s.id))}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div id="leads-results-container">${buildLeadsTableHtml(filtered)}</div>
+      `;
+      return filtersBar;
+    }
+
+    function renderLeadsListOnly() {
+      const el = document.getElementById('leads-results-container');
+      if (el) el.innerHTML = buildLeadsTableHtml(getFilteredLeads());
+    }
+
+    function buildLeadsTableHtml(filtered) {
+      if (!filtered.length) {
+        return `<div class="gf-card p-10 text-center text-sm text-[var(--muted-foreground)]">${esc(t('noLeadsFound'))}</div>`;
+      }
+      const desktopTable = `
+        <div class="hidden md:block gf-card overflow-x-auto">
+          <table class="w-full text-start border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] text-start">
+                <th class="p-3 font-medium text-start">${esc(t('name'))}</th>
+                <th class="p-3 font-medium text-start">${esc(t('source'))}</th>
+                <th class="p-3 font-medium text-start">${esc(t('glassType'))}</th>
+                <th class="p-3 font-medium text-start">${esc(t('stage'))}</th>
+                <th class="p-3 font-medium text-end">${esc(t('quote'))}</th>
+                <th class="p-3 font-medium text-start">${esc(t('followupDate'))}</th>
+                <th class="p-3 font-medium text-end"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)] text-sm">
+              ${filtered.map(l => `
+                <tr class="hover:bg-[var(--content)]/60 transition cursor-pointer" onclick="openLeadDrawer('${l.id}')">
+                  <td class="p-3">
+                    <div class="font-semibold">${esc(l.name)}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(l.phone)}${l.area ? ' · ' + esc(l.area) : ''}</div>
+                  </td>
+                  <td class="p-3">${sourceBadge(l.source)}</td>
+                  <td class="p-3">
+                    <div class="text-xs font-medium">${esc(t('type_' + l.glassType))}</div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${l.widthCm && l.heightCm ? `${l.widthCm}×${l.heightCm}cm · ` : ''}${esc(t('hw_' + l.hardware))}</div>
+                  </td>
+                  <td class="p-3" onclick="event.stopPropagation()">
+                    <select onchange="quickChangeStage('${l.id}', this.value)" class="gf-input py-1 px-2 text-xs w-auto">
+                      ${STAGES.map(s => `<option value="${s.id}" ${l.stage === s.id ? 'selected' : ''}>${esc(t('stage_' + s.id))}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td class="p-3 text-end tabular-nums">
+                    <div class="font-semibold text-xs">${l.quoteAmount ? esc(fmtMoney(l.quoteAmount)) : '—'}</div>
+                    ${l.depositPaid > 0 ? `<div class="text-xs" style="color:var(--success)">${esc(t('deposit'))}: ${esc(fmtMoney(l.depositPaid))}</div>` : ''}
+                  </td>
+                  <td class="p-3">${followupBadge(l.followupDate, l.stage) || '<span class="text-xs text-[var(--muted-foreground)]">—</span>'}</td>
+                  <td class="p-3 text-end" onclick="event.stopPropagation()">
+                    <button onclick="openWhatsAppForLead('${l.id}', pickBestFollowupMessage(state.leads.find(x=>x.id==='${l.id}')), 'WhatsApp message sent from Leads table.')" class="gf-btn gf-btn-wa py-1 px-2.5 text-xs">${ICONS.wa}</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const mobileCards = `
+        <div class="md:hidden space-y-2.5">
+          ${filtered.map(l => `
+            <div class="gf-card p-3.5 space-y-2" onclick="openLeadDrawer('${l.id}')">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-sm truncate">${esc(l.name)}</div>
+                  <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(l.phone)}</div>
+                </div>
+                <div class="text-end shrink-0">
+                  ${l.quoteAmount ? `<div class="text-xs font-bold tabular-nums">${esc(fmtMoney(l.quoteAmount))}</div>` : ''}
+                  ${followupBadge(l.followupDate, l.stage)}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${sourceBadge(l.source)}
+                ${stageBadge(l.stage)}
+                ${l.area ? `<span class="text-xs text-[var(--muted-foreground)]">${esc(l.area)}</span>` : ''}
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]" onclick="event.stopPropagation()">
+                <span class="text-xs text-[var(--muted-foreground)] truncate">${esc(t('type_' + l.glassType))}</span>
+                <div class="flex gap-1.5 shrink-0">
+                  <button onclick="openWhatsAppForLead('${l.id}', pickBestFollowupMessage(state.leads.find(x=>x.id==='${l.id}')), 'WhatsApp sent.')" class="gf-btn gf-btn-wa py-1 px-2.5 text-xs">${ICONS.wa}<span>${esc(t('sendWhatsApp'))}</span></button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      return desktopTable + mobileCards;
+    }
+
+    function quickChangeStage(leadId, newStage) {
+      const lead = state.leads.find(l => l.id === leadId);
+      if (!lead || lead.stage === newStage) return;
+      const old = lead.stage;
+      lead.stage = newStage;
+      lead.logs = lead.logs || [];
+      lead.logs.unshift({
+        ts: todayISO() + ' ' + new Date().toTimeString().slice(0, 5),
+        text: `Stage changed: ${t('stage_' + old)} → ${t('stage_' + newStage)}`
+      });
+      if ((newStage === 'quoted' || newStage === 'followup') && !lead.followupDate) {
+        lead.followupDate = addDaysISO(todayISO(), Number(state.settings.defaultFollowupDays || 2));
+      }
+      saveState();
+      showToast(`${t('stage_' + newStage)}`, 'ok');
+      render();
+      if (currentDrawerLeadId === leadId) openLeadDrawer(leadId);
+    }
+
+    // =========================================================================
+    // VIEW 3: PIPELINE (KANBAN)
+    // =========================================================================
+    function renderPipelineView() {
+      return `
+        <div class="overflow-x-auto pb-4 scrollbar-thin">
+          <div class="flex gap-3 items-start min-w-max">
+            ${STAGES.map(st => {
+              const items = state.leads.filter(l => l.stage === st.id);
+              const totalVal = items.reduce((sum, x) => sum + Number(x.quoteAmount || 0), 0);
+              return `
+                <div class="kanban-col">
+                  <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--border)]">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(${st.colorVar})"></span>
+                      <span class="text-xs font-bold truncate">${esc(t('stage_' + st.id))}</span>
+                    </div>
+                    <span class="gf-badge badge-neutral tabular-nums">${items.length}</span>
+                  </div>
+                  ${totalVal > 0 ? `<div class="text-xs text-[var(--muted-foreground)] mb-2 tabular-nums font-medium">${esc(fmtMoney(totalVal))}</div>` : ''}
+                  <div class="space-y-2.5">
+                    ${items.length ? items.map(l => `
+                      <div class="gf-card p-3 space-y-2 cursor-pointer hover:border-[var(--primary)] transition" onclick="openLeadDrawer('${l.id}')">
+                        <div class="flex items-start justify-between gap-2">
+                          <span class="text-xs font-bold leading-snug">${esc(l.name)}</span>
+                          ${followupBadge(l.followupDate, l.stage)}
+                        </div>
+                        <div class="text-xs text-[var(--muted-foreground)]">${esc(t('type_' + l.glassType))}${l.area ? ' · ' + esc(l.area) : ''}</div>
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                          ${sourceBadge(l.source)}
+                          <span class="text-xs font-bold tabular-nums">${l.quoteAmount ? esc(fmtMoney(l.quoteAmount)) : '—'}</span>
+                        </div>
+                        <div class="pt-1.5 border-t border-[var(--card-border)] flex items-center gap-1" onclick="event.stopPropagation()">
+                          <select onchange="quickChangeStage('${l.id}', this.value)" class="gf-input py-1 px-1.5 text-xs flex-1 min-w-0">
+                            ${STAGES.map(opt => `<option value="${opt.id}" ${opt.id === st.id ? 'selected' : ''}>${esc(t('stage_' + opt.id))}</option>`).join('')}
+                          </select>
+                          <button onclick="openWhatsAppForLead('${l.id}', pickBestFollowupMessage(state.leads.find(x=>x.id==='${l.id}')), 'WhatsApp sent from Pipeline.')" class="gf-btn gf-btn-wa p-1.5">${ICONS.wa}</button>
+                        </div>
+                      </div>
+                    `).join('') : `<div class="text-xs text-[var(--muted-foreground)] py-4 text-center">—</div>`}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: AUTO-REPLY & AUTO FOLLOW-UP BOT HUB
+    // =========================================================================
+    function renderAutoView() {
+      const a = state.automation;
+      const honestBanner = `
+        <div class="gf-card p-4 mb-5 flex flex-col sm:flex-row sm:items-start gap-3" style="border-color: color-mix(in srgb, var(--link) 40%, var(--border));">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background: color-mix(in srgb, var(--link) 16%, transparent); color: var(--link);">
+            ${ICONS.bot}
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-sm font-bold">${esc(t('autoHonestTitle'))}</h2>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="font-medium">${a.enabled ? (state.lang === 'ur' ? 'بوٹ آن ہے' : 'Bot Enabled') : (state.lang === 'ur' ? 'بوٹ بند ہے' : 'Bot Paused')}</span>
+                <button class="gf-toggle ${a.enabled ? 'on' : ''}" onclick="toggleAutoMaster()" aria-label="Toggle Auto-Reply"></button>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(t('autoHonestDesc'))}</p>
+          </div>
+        </div>
+      `;
+
+      // Left column: Welcome + Media + Follow-up Sequence
+      const welcomeCard = `
+        <div class="gf-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">${esc(t('welcomeBotTitle'))}</h3>
+            <span class="gf-badge badge-ok">${esc(t('askLocationTag'))}</span>
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" ${a.includeMedia ? 'checked' : ''} onchange="state.automation.includeMedia=this.checked; saveState(); render()" class="accent-[var(--primary)]" />
+              <span>${esc(t('includesMediaTag'))}</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" ${a.includeAutoPrice ? 'checked' : ''} onchange="state.automation.includeAutoPrice=this.checked; saveState(); render()" class="accent-[var(--primary)]" />
+              <span>${esc(t('includesPriceTag'))}</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" ${a.askLocation ? 'checked' : ''} onchange="state.automation.askLocation=this.checked; saveState(); render()" class="accent-[var(--primary)]" />
+              <span>${esc(t('askLocationTag'))}</span>
+            </label>
+          </div>
+          <textarea id="welcome-msg-input" rows="7" class="gf-input font-mono text-xs leading-relaxed" onchange="state.automation.welcomeMessage=this.value; saveState(); showToast(t('savedToast'),'ok')">${esc(a.welcomeMessage)}</textarea>
+          <div class="text-xs text-[var(--muted-foreground)]">
+            ${state.lang === 'ur' ? 'خودکار تبدیل ہونے والے الفاظ:' : 'Variables:'}
+            <code>{business}</code>, <code>{media_links}</code>, <code>{currency}</code>
+          </div>
+        </div>
+      `;
+
+      const mediaCard = `
+        <div class="gf-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold">${esc(t('mediaLibraryTitle'))}</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">${esc(t('mediaLibraryDesc'))}</p>
+            </div>
+            <button onclick="openAddMediaModal()" class="gf-btn gf-btn-primary text-xs py-1.5 px-2.5">${ICONS.plus}<span>${esc(t('addMedia'))}</span></button>
+          </div>
+          <div class="space-y-2">
+            ${a.mediaItems.length ? a.mediaItems.map((m, i) => `
+              <div class="gf-surface p-3 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 mb-0.5">
+                    <span class="gf-badge ${m.type === 'Video' ? 'badge-stage-followup' : m.type === 'PDF' ? 'badge-today' : 'badge-info'}">${esc(m.type)}</span>
+                    <span class="text-xs font-semibold truncate">${esc(m.title)}</span>
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(m.url)}</div>
+                </div>
+                <button onclick="removeMediaItem(${i})" class="gf-btn gf-btn-ghost p-1.5 shrink-0" title="Remove">${ICONS.trash}</button>
+              </div>
+            `).join('') : `<div class="text-xs text-[var(--muted-foreground)] py-3 text-center">${esc(t('noMedia'))}</div>`}
+          </div>
+        </div>
+      `;
+
+      const sequenceCard = `
+        <div class="gf-card p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold">${esc(t('sequenceTitle'))}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${esc(t('sequenceDesc'))}</p>
+          </div>
+          <div class="space-y-2.5">
+            ${a.sequence.map((step, idx) => `
+              <div class="gf-surface p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="gf-badge badge-info tabular-nums">${esc(t('stepLabel'))} ${idx + 1}</span>
+                    <span class="text-xs font-bold truncate">${esc(step.label)}</span>
+                  </div>
+                  <button class="gf-toggle ${step.enabled ? 'on' : ''}" onclick="toggleSeqStep(${idx})"></button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span>${state.lang === 'ur' ? 'وقفہ:' : 'Delay:'}</span>
+                  <select class="gf-input py-1 px-2 text-xs w-auto" onchange="updateSeqDelay(${idx}, this.value)">
+                    <option value="0" ${step.delayHours == 0 ? 'selected' : ''}>${state.lang === 'ur' ? 'فوراً (0 منٹ)' : 'Instant (0 min)'}</option>
+                    <option value="6" ${step.delayHours == 6 ? 'selected' : ''}>6 hours</option>
+                    <option value="24" ${step.delayHours == 24 ? 'selected' : ''}>24 hours (1 day)</option>
+                    <option value="48" ${step.delayHours == 48 ? 'selected' : ''}>48 hours (2 days)</option>
+                    <option value="72" ${step.delayHours == 72 ? 'selected' : ''}>72 hours (3 days)</option>
+                    <option value="168" ${step.delayHours == 168 ? 'selected' : ''}>168 hours (7 days)</option>
+                  </select>
+                  <span>→ ${esc(t('stage_' + step.stageTarget))}</span>
+                </div>
+                ${step.template !== 'welcome' ? `
+                  <textarea rows="3" class="gf-input text-xs" onchange="state.automation.sequence[${idx}].template=this.value; saveState(); showToast(t('savedToast'),'ok')">${esc(step.template)}</textarea>
+                ` : `<div class="text-xs text-[var(--muted-foreground)]">${state.lang === 'ur' ? 'اوپر والا ویلکم میسج + فوٹو/ویڈیو لنکس خودکار استعمال ہوں گے۔' : 'Uses the Welcome Auto-Reply + Media Pack configured above.'}</div>`}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Right column: Interactive Bot Simulator + Rate Card + Meta API
+      const simHistory = state.simMessages.length ? state.simMessages : [
+        { role: 'customer', text: 'Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video' },
+        { role: 'bot', text: generateBotReply('Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video') }
+      ];
+
+      const simulatorCard = `
+        <div class="gf-card p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold">${esc(t('simulatorTitle'))}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${esc(t('simulatorDesc'))}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${[
+              'Price for sliding glass 150x200 matte black?',
+              'Send video & photos for L-shape corner 180x200',
+              'Need frosted fixed partition 100x200 gold',
+              'Location: JVC Dubai, free visit?'
+            ].map(sample => `
+              <button onclick="sendSimMessage('${sample.replace(/'/g, "\\'")}')" class="gf-btn gf-btn-ghost py-1 px-2 text-xs">${esc(sample.slice(0, 30))}…</button>
+            `).join('')}
+          </div>
+          <div id="sim-chat-box" class="gf-surface p-3 space-y-2.5 max-h-[340px] overflow-y-auto scrollbar-thin">
+            ${simHistory.map(m => `
+              <div class="flex ${m.role === 'bot' ? 'justify-end' : 'justify-start'}">
+                <div class="max-w-[90%] px-3 py-2 text-xs whitespace-pre-wrap leading-relaxed ${m.role === 'bot' ? 'chat-bubble-out' : 'chat-bubble-in'}">
+                  <div class="text-xs font-semibold mb-1 opacity-75">${m.role === 'bot' ? '🤖 ' + esc(state.settings.businessName) : '👤 Customer'}</div>
+                  ${esc(m.text)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <form onsubmit="event.preventDefault(); const v=this.simInput.value.trim(); if(v){ sendSimMessage(v); this.simInput.value=''; }" class="flex gap-2">
+            <input name="simInput" type="text" placeholder="${state.lang === 'ur' ? 'کسٹمر کی طرح میسج لکھیں (مثلاً: sliding 160x200 price)...' : 'Type a customer message (e.g. sliding 160x200 price)...'}" class="gf-input flex-1" />
+            <button type="submit" class="gf-btn gf-btn-primary">${ICONS.send}</button>
+          </form>
+        </div>
+      `;
+
+      const rateCard = `
+        <div class="gf-card p-4 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold">${esc(t('rateCardTitle'))}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${esc(t('rateCardDesc'))}</p>
+          </div>
+          <div class="space-y-2">
+            ${GLASS_TYPES.map(g => {
+              const r = state.automation.rateCard[g.id] || g;
+              return `
+                <div class="grid grid-cols-12 gap-2 items-center text-xs">
+                  <div class="col-span-6 font-medium truncate">${esc(t('type_' + g.id))}</div>
+                  <div class="col-span-3">
+                    <input type="number" class="gf-input py-1 px-2 text-xs tabular-nums" value="${r.baseSqm}" title="Rate per m²" onchange="state.automation.rateCard['${g.id}'].baseSqm=Number(this.value||0); saveState(); showToast(t('savedToast'),'ok')" />
+                  </div>
+                  <div class="col-span-3">
+                    <input type="number" class="gf-input py-1 px-2 text-xs tabular-nums" value="${r.minPrice}" title="Minimum price" onchange="state.automation.rateCard['${g.id}'].minPrice=Number(this.value||0); saveState(); showToast(t('savedToast'),'ok')" />
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            <div class="grid grid-cols-12 gap-2 text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+              <div class="col-span-6">${state.lang === 'ur' ? 'گلاس کی قسم' : 'Type'}</div>
+              <div class="col-span-3">${esc(state.settings.currency)}/m²</div>
+              <div class="col-span-3">${state.lang === 'ur' ? 'کم از کم' : 'Min'}</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const metaCard = `
+        <div class="gf-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">${esc(t('metaApiTitle'))}</h3>
+            <span class="gf-badge badge-neutral">Webhook Ready</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">WhatsApp Phone Number ID</label>
+              <input class="gf-input text-xs" placeholder="e.g. 10492837465" value="${esc(state.settings.metaPhoneId)}" onchange="state.settings.metaPhoneId=this.value; saveState()" />
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">WABA Business Account ID</label>
+              <input class="gf-input text-xs" placeholder="e.g. 29837465102" value="${esc(state.settings.metaWabaId)}" onchange="state.settings.metaWabaId=this.value; saveState()" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">Webhook Callback URL</label>
+              <input class="gf-input text-xs font-mono" value="${esc(state.settings.metaWebhookUrl)}" onchange="state.settings.metaWebhookUrl=this.value; saveState()" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyBotConfigJson()" class="gf-btn gf-btn-secondary text-xs">${ICONS.copy}<span>${esc(t('copyWebhookConfig'))}</span></button>
+            <button onclick="downloadBotConfigJson()" class="gf-btn gf-btn-ghost text-xs">${esc(t('downloadServerKit'))}</button>
+          </div>
+        </div>
+      `;
+
+      return `
+        ${honestBanner}
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+          <div class="xl:col-span-7 space-y-4">
+            ${welcomeCard}
+            ${mediaCard}
+            ${sequenceCard}
+          </div>
+          <div class="xl:col-span-5 space-y-4">
+            ${simulatorCard}
+            ${rateCard}
+            ${metaCard}
+          </div>
+        </div>
+      `;
+    }
+
+    function generateBotReply(userMsg) {
+      const low = String(userMsg || '').toLowerCase();
+      let gType = 'sliding';
+      if (/l[\s-]?shape|corner/.test(low)) gType = 'lshape';
+      else if (/hinge|swing|frameless/.test(low)) gType = 'hinged';
+      else if (/fixed|partition|panel/.test(low)) gType = 'fixed';
+      else if (/walk[\s-]?in/.test(low)) gType = 'walkin';
+      else if (/fold|bi[\s-]?fold/.test(low)) gType = 'bifold';
+      else if (/mirror|led/.test(low)) gType = 'mirror';
+
+      let finish = 'clear10';
+      if (/frost|acid/.test(low)) finish = 'frosted';
+      else if (/bronze|smoke|grey|gray|tint/.test(low)) finish = 'bronze';
+      else if (/flut|reed/.test(low)) finish = 'fluted';
+      else if (/low[\s-]?iron|ultra/.test(low)) finish = 'lowiron';
+
+      let hw = 'chrome';
+      if (/black|matte/.test(low)) hw = 'matte_black';
+      else if (/rose/.test(low)) hw = 'rose_gold';
+      else if (/gold/.test(low)) hw = 'brushed_gold';
+      else if (/nickel|silver/.test(low)) hw = 'brushed_nickel';
+
+      const dimMatch = low.match(/(\d{2,3})\s*[x×*]\s*(\d{2,3})/);
+      const hasLocation = /(dubai|jvc|marina|barsha|sharjah|ajman|abu dhabi|deira|mirdif|arjan|business bay|hills|location|pin)/.test(low);
+
+      let parts = [];
+      parts.push(`Salam! Thank you for contacting ${state.settings.businessName} ✨`);
+
+      if (state.automation.includeMedia && state.automation.mediaItems.length) {
+        parts.push(`📸 *Photos & Videos:*\n${mediaLinksText()}`);
+      }
+
+      if (state.automation.includeAutoPrice && (dimMatch || /price|rate|cost|how much|quote|qeemat/.test(low))) {
+        const w = dimMatch ? Number(dimMatch[1]) : 140;
+        const h = dimMatch ? Number(dimMatch[2]) : 200;
+        const est = calculateEstimate(gType, finish, hw, w, h);
+        parts.push(`💰 *Estimated Price (${t('type_' + gType)}):*\n• Size: ${w}×${h} cm (${est.sqm} m²)\n• Glass: ${t('fin_' + finish)}\n• Hardware: ${t('hw_' + hw)}\n• Estimate: *${fmtMoney(est.price)}* (supply + installation)`);
+      }
+
+      if (state.automation.askLocation && !hasLocation) {
+        parts.push(`📍 To confirm an exact price & book a *FREE Site Measurement*, please send:\n1) Your *Location / Area* (or Google Maps pin)\n2) A quick photo of your bathroom\n3) Your preferred day/time`);
+      } else if (hasLocation) {
+        parts.push(`✅ Great! We cover your area for *FREE laser measurement*. Please share your exact building name / villa number and best time so our team can visit you!`);
+      }
+
+      parts.push(`(Auto follow-up scheduled in ${state.automation.sequence[1]?.delayHours || 24}h if no reply.)`);
+      return parts.join('\n\n');
+    }
+
+    function sendSimMessage(text) {
+      if (!state.simMessages.length) {
+        state.simMessages.push({
+          role: 'customer',
+          text: 'Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video'
+        });
+        state.simMessages.push({
+          role: 'bot',
+          text: generateBotReply('Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video')
+        });
+      }
+      state.simMessages.push({ role: 'customer', text });
+      state.simMessages.push({ role: 'bot', text: generateBotReply(text) });
+      if (state.simMessages.length > 16) state.simMessages = state.simMessages.slice(-16);
+      render();
+      const box = document.getElementById('sim-chat-box');
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function toggleAutoMaster() {
+      state.automation.enabled = !state.automation.enabled;
+      saveState();
+      render();
+    }
+    function toggleSeqStep(idx) {
+      state.automation.sequence[idx].enabled = !state.automation.sequence[idx].enabled;
+      saveState();
+      render();
+    }
+    function updateSeqDelay(idx, val) {
+      state.automation.sequence[idx].delayHours = Number(val);
+      saveState();
+      showToast(t('savedToast'), 'ok');
+    }
+    function removeMediaItem(idx) {
+      state.automation.mediaItems.splice(idx, 1);
+      saveState();
+      render();
+    }
+    function openAddMediaModal() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <form onsubmit="event.preventDefault(); saveNewMedia(this);" class="gf-card w-full max-w-md p-5 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold">${esc(t('addMedia'))}</h3>
+              <button type="button" onclick="closeModal()" class="p-1 cursor-pointer">${ICONS.close}</button>
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">Type</label>
+              <select name="type" class="gf-input">
+                <option value="Photo">Photo Gallery</option>
+                <option value="Video">Installation Video / Reel</option>
+                <option value="PDF">PDF Catalogue</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">Title</label>
+              <input name="title" required class="gf-input" placeholder="e.g. Matte Black Sliding Shower Video" />
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">Link URL (Google Drive / Instagram / YouTube)</label>
+              <input name="url" required type="url" class="gf-input" placeholder="https://..." />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="gf-btn gf-btn-ghost">${esc(t('cancel'))}</button>
+              <button type="submit" class="gf-btn gf-btn-primary">${esc(t('save'))}</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+    function saveNewMedia(form) {
+      state.automation.mediaItems.push({
+        id: uid(),
+        type: form.type.value,
+        title: form.title.value.trim(),
+        url: form.url.value.trim(),
+      });
+      saveState();
+      closeModal();
+      showToast(t('savedToast'), 'ok');
+      render();
+    }
+    function getBotConfigPayload() {
+      return JSON.stringify({
+        business: state.settings.businessName,
+        currency: state.settings.currency,
+        metaPhoneId: state.settings.metaPhoneId,
+        metaWabaId: state.settings.metaWabaId,
+        webhookVerifyToken: state.settings.metaVerifyToken,
+        automation: state.automation,
+        templates: state.templates
+      }, null, 2);
+    }
+    function copyBotConfigJson() { copyText(getBotConfigPayload()); }
+    function downloadBotConfigJson() {
+      downloadFile('glassflow-bot-config.json', getBotConfigPayload(), 'application/json');
+    }
+
+    // =========================================================================
+    // VIEW 5: REPORTS
+    // =========================================================================
+    function renderReportsView() {
+      const s = getStats();
+      const kpis = `
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+          <div class="gf-card p-4">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('totalLeads'))}</div>
+            <div class="text-2xl font-bold tabular-nums">${s.total}</div>
+          </div>
+          <div class="gf-card p-4">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('conversionRate'))}</div>
+            <div class="text-2xl font-bold tabular-nums" style="color:var(--primary)">${s.winRate}%</div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${s.wonCount} confirmed/installed</div>
+          </div>
+          <div class="gf-card p-4">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('confirmedRev'))}</div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums truncate" style="color:var(--success)">${esc(fmtMoney(s.confirmedVal))}</div>
+          </div>
+          <div class="gf-card p-4">
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">${esc(t('balanceDue'))}</div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums truncate" style="color:var(--warning)">${esc(fmtMoney(s.balanceVal))}</div>
+          </div>
+        </div>
+      `;
+
+      const maxSource = Math.max(1, ...SOURCES.map(src => state.leads.filter(l => l.source === src).length));
+      const sourceRows = SOURCES.map((src, i) => {
+        const list = state.leads.filter(l => l.source === src);
+        const won = list.filter(l => l.stage === 'confirmed' || l.stage === 'installed').length;
+        const rev = list.filter(l => l.stage === 'confirmed' || l.stage === 'installed').reduce((a, x) => a + Number(x.quoteAmount || 0), 0);
+        const pct = Math.round((list.length / maxSource) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-semibold">${esc(src)}</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">${list.length} leads · ${won} orders · ${esc(fmtMoney(rev))}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: var(--content);">
+              <div class="h-full rounded-full transition-all" style="width:${pct}%; background: var(--chart-${(i % 6) + 1});"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const maxStage = Math.max(1, ...STAGES.map(st => state.leads.filter(l => l.stage === st.id).length));
+      const stageRows = STAGES.map(st => {
+        const list = state.leads.filter(l => l.stage === st.id);
+        const val = list.reduce((a, x) => a + Number(x.quoteAmount || 0), 0);
+        const pct = Math.round((list.length / maxStage) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-semibold">${esc(t('stage_' + st.id))}</span>
+              <span class="text-[var(--muted-foreground)] tabular-nums">${list.length} · ${esc(fmtMoney(val))}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden" style="background: var(--content);">
+              <div class="h-full rounded-full transition-all" style="width:${pct}%; background: var(${st.colorVar});"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        ${kpis}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="gf-card p-5 space-y-4">
+            <h3 class="text-sm font-bold">${esc(t('leadsBySource'))}</h3>
+            <div class="space-y-3.5">${sourceRows}</div>
+          </div>
+          <div class="gf-card p-5 space-y-4">
+            <h3 class="text-sm font-bold">${esc(t('pipelineBreakdown'))}</h3>
+            <div class="space-y-3.5">${stageRows}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 6: SETTINGS & BACKUP
+    // =========================================================================
+    function renderSettingsView() {
+      const s = state.settings;
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          <form onsubmit="event.preventDefault(); saveBusinessSettings(this);" class="gf-card p-5 space-y-3">
+            <h3 class="text-sm font-bold">${esc(t('navSettings'))}</h3>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('businessName'))}</label>
+              <input name="businessName" class="gf-input" value="${esc(s.businessName)}" required />
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('ownerPhone'))}</label>
+              <input name="ownerPhone" class="gf-input" value="${esc(s.ownerPhone)}" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('currency'))}</label>
+                <select name="currency" class="gf-input">
+                  ${['AED', 'SAR', 'PKR', 'QAR', 'OMR', 'USD'].map(c => `<option value="${c}" ${s.currency === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('countryCode'))}</label>
+                <select name="countryCode" class="gf-input">
+                  <option value="971" ${s.countryCode === '971' ? 'selected' : ''}>UAE (+971)</option>
+                  <option value="966" ${s.countryCode === '966' ? 'selected' : ''}>KSA (+966)</option>
+                  <option value="92" ${s.countryCode === '92' ? 'selected' : ''}>Pakistan (+92)</option>
+                  <option value="974" ${s.countryCode === '974' ? 'selected' : ''}>Qatar (+974)</option>
+                  <option value="968" ${s.countryCode === '968' ? 'selected' : ''}>Oman (+968)</option>
+                </select>
+              </div>
+            </div>
+            <div class="pt-1 flex justify-end">
+              <button type="submit" class="gf-btn gf-btn-primary">${esc(t('saveSettings'))}</button>
+            </div>
+          </form>
+
+          <div class="gf-card p-5 space-y-3">
+            <h3 class="text-sm font-bold">${state.lang === 'ur' ? 'ڈیٹا بیک اپ اور ایکسپورٹ' : 'Data Backup & Export'}</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">${state.lang === 'ur' ? 'آپ کا تمام ڈیٹا آپ کے ڈیوائس میں محفوظ رہتا ہے۔ مہینے یا ہفتے میں ایک بار بیک اپ فائل ڈاؤنلوڈ کر لیں۔' : 'All leads save automatically to this device. Download a backup JSON or Excel CSV anytime.'}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="exportCSV()" class="gf-btn gf-btn-secondary">${esc(t('exportCSV'))}</button>
+              <button onclick="exportJSON()" class="gf-btn gf-btn-secondary">${esc(t('exportJSON'))}</button>
+              <label class="gf-btn gf-btn-ghost cursor-pointer">
+                <span>${esc(t('importJSON'))}</span>
+                <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+              </label>
+              <button onclick="loadDemoAgain()" class="gf-btn gf-btn-ghost">${esc(t('loadDemo'))}</button>
+            </div>
+            <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap gap-2">
+              <button onclick="copyText(JSON.stringify(state.leads, null, 2))" class="gf-btn gf-btn-ghost text-xs">${ICONS.copy}<span>Copy Leads JSON</span></button>
+              <button onclick="confirmClearAll()" class="gf-btn gf-btn-danger text-xs ms-auto">${ICONS.trash}<span>${esc(t('clearAll'))}</span></button>
+            </div>
+          </div>
+
+          <div class="gf-card p-5 space-y-3 lg:col-span-2">
+            <h3 class="text-sm font-bold">${esc(t('waTemplates'))}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${state.templates.map((tpl, i) => `
+                <div class="gf-surface p-3 space-y-2">
+                  <input class="gf-input py-1 px-2 text-xs font-semibold" value="${esc(tpl.name)}" onchange="state.templates[${i}].name=this.value; saveState()" />
+                  <textarea rows="4" class="gf-input text-xs" onchange="state.templates[${i}].body=this.value; saveState(); showToast(t('savedToast'),'ok')">${esc(tpl.body)}</textarea>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveBusinessSettings(form) {
+      state.settings.businessName = form.businessName.value.trim();
+      state.settings.ownerPhone = form.ownerPhone.value.trim();
+      state.settings.currency = form.currency.value;
+      state.settings.countryCode = form.countryCode.value;
+      saveState();
+      showToast(t('savedToast'), 'ok');
+      render();
+    }
+
+    function downloadFile(filename, content, mime) {
+      try {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(filename + ' downloaded', 'ok');
+      } catch (e) {
+        copyText(content);
+      }
+    }
+
+    function exportCSV() {
+      const headers = ['Name','Phone','Source','Area','Stage','Glass Type','Finish','Hardware','Width(cm)','Height(cm)','Quote','Deposit','Balance','Follow-up Date','Site Visit Date','Notes'];
+      const rows = state.leads.map(l => [
+        l.name, l.phone, l.source, l.area, t('stage_' + l.stage), t('type_' + l.glassType),
+        t('fin_' + l.finish), t('hw_' + l.hardware), l.widthCm || '', l.heightCm || '',
+        l.quoteAmount || 0, l.depositPaid || 0, Math.max(0, Number(l.quoteAmount || 0) - Number(l.depositPaid || 0)),
+        l.followupDate || '', l.visitDate || '', (l.notes || '').replace(/\n/g, ' ')
+      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      downloadFile(`glassflow-leads-${todayISO()}.csv`, [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+    }
+    function exportJSON() {
+      downloadFile(`glassflow-backup-${todayISO()}.json`, JSON.stringify(state, null, 2), 'application/json');
+    }
+    function importJSON(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (Array.isArray(parsed.leads)) {
+            state = { ...defaultState(), ...parsed };
+            saveState();
+            showToast(t('savedToast'), 'ok');
+            render();
+          } else {
+            showToast('Invalid backup file', 'err');
+          }
+        } catch (e) {
+          showToast('Could not read JSON file', 'err');
+        }
+      };
+      reader.readAsText(file);
+    }
+    function confirmClearDemo() {
+      showConfirmModal(state.lang === 'ur' ? 'تمام ڈیمو لیڈز صاف کر دی جائیں؟ آپ کے اپنے شامل کیے ہوئے کسٹمرز محفوظ رہیں گے۔' : 'Remove all sample demo leads? Any customers you added manually will stay safe.', () => {
+        state.leads = state.leads.filter(l => !l.isDemo);
+        saveState();
+        render();
+      });
+    }
+    function confirmClearAll() {
+      showConfirmModal(state.lang === 'ur' ? 'تمام کسٹمرز کا ڈیٹا ہمیشہ کے لیے ڈیلیٹ کر دیا جائے؟' : 'Delete ALL leads permanently? Download a backup first if unsure.', () => {
+        state.leads = [];
+        saveState();
+        render();
+      });
+    }
+    function loadDemoAgain() {
+      const existingIds = new Set(state.leads.map(l => l.id));
+      for (const d of createDemoLeads()) {
+        if (!existingIds.has(d.id)) state.leads.push(d);
+      }
+      saveState();
+      showToast(t('savedToast'), 'ok');
+      render();
+    }
+
+    // =========================================================================
+    // ADD / EDIT LEAD MODAL (with Smart Paste & Duplicate Phone Warning)
+    // =========================================================================
+    function openAddLeadModal(prefill = {}) {
+      const editing = prefill.id ? state.leads.find(l => l.id === prefill.id) : null;
+      const v = editing || {
+        name: prefill.name || '', phone: prefill.phone || '', source: prefill.source || 'WhatsApp',
+        area: prefill.area || '', glassType: prefill.glassType || 'sliding', finish: prefill.finish || 'clear10',
+        hardware: prefill.hardware || 'matte_black', widthCm: prefill.widthCm || '', heightCm: prefill.heightCm || 200,
+        quoteAmount: prefill.quoteAmount || '', depositPaid: prefill.depositPaid || '',
+        visitDate: '', followupDate: addDaysISO(todayISO(), 1), stage: 'new', notes: ''
+      };
+
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <form id="lead-form" onsubmit="event.preventDefault(); saveLeadForm(this, '${editing ? editing.id : ''}');" class="gf-card w-full max-w-xl max-h-[92vh] overflow-y-auto scrollbar-thin p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+              <h3 class="text-base font-bold">${editing ? esc(t('edit')) + ' — ' + esc(editing.name) : esc(t('addLead'))}</h3>
+              <button type="button" onclick="closeModal()" class="p-1 cursor-pointer text-[var(--muted-foreground)]">${ICONS.close}</button>
+            </div>
+
+            ${!editing ? `
+              <div class="gf-surface p-3 space-y-2">
+                <div class="text-xs font-semibold">${esc(t('smartPaste'))}</div>
+                <div class="flex gap-2">
+                  <input id="smart-paste-input" class="gf-input text-xs flex-1" placeholder="${esc(t('smartPasteHint'))}" />
+                  <button type="button" onclick="applySmartPaste()" class="gf-btn gf-btn-secondary text-xs">${esc(t('parseBtn'))}</button>
+                </div>
+              </div>
+            ` : ''}
+
+            <div id="dup-warning" class="hidden gf-surface p-2.5 text-xs flex items-center justify-between gap-2" style="border-color: var(--warning);"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('name'))} *</label>
+                <input name="name" required class="gf-input" value="${esc(v.name)}" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('phone'))} *</label>
+                <input name="phone" required class="gf-input tabular-nums" value="${esc(v.phone)}" oninput="checkDuplicatePhone(this.value, '${editing ? editing.id : ''}')" placeholder="050 123 4567" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('source'))}</label>
+                <select name="source" class="gf-input">
+                  ${SOURCES.map(s => `<option value="${s}" ${v.source === s ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('area'))}</label>
+                <input name="area" class="gf-input" value="${esc(v.area)}" placeholder="e.g. Dubai Marina, JVC, Sharjah" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('glassType'))}</label>
+                <select name="glassType" class="gf-input" onchange="updateFormEstPrice()">
+                  ${GLASS_TYPES.map(g => `<option value="${g.id}" ${v.glassType === g.id ? 'selected' : ''}>${esc(t('type_' + g.id))}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('finish'))}</label>
+                <select name="finish" class="gf-input" onchange="updateFormEstPrice()">
+                  ${GLASS_FINISHES.map(f => `<option value="${f.id}" ${v.finish === f.id ? 'selected' : ''}>${esc(t('fin_' + f.id))}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('hardware'))}</label>
+                <select name="hardware" class="gf-input" onchange="updateFormEstPrice()">
+                  ${HARDWARE_COLORS.map(h => `<option value="${h.id}" ${v.hardware === h.id ? 'selected' : ''}>${esc(t('hw_' + h.id))}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('stage'))}</label>
+                <select name="stage" class="gf-input">
+                  ${STAGES.map(s => `<option value="${s.id}" ${v.stage === s.id ? 'selected' : ''}>${esc(t('stage_' + s.id))}</option>`).join('')}
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('widthCm'))}</label>
+                  <input name="widthCm" type="number" class="gf-input tabular-nums" value="${esc(v.widthCm)}" oninput="updateFormEstPrice()" placeholder="150" />
+                </div>
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('heightCm'))}</label>
+                  <input name="heightCm" type="number" class="gf-input tabular-nums" value="${esc(v.heightCm)}" oninput="updateFormEstPrice()" placeholder="200" />
+                </div>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] flex justify-between mb-1">
+                  <span>${esc(t('quoteAmount'))} (${esc(state.settings.currency)})</span>
+                  <button type="button" id="use-est-btn" onclick="applyEstimatedToForm()" class="text-[var(--link)] hover:underline cursor-pointer"></button>
+                </label>
+                <input name="quoteAmount" type="number" class="gf-input tabular-nums" value="${esc(v.quoteAmount)}" placeholder="1650" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('depositPaid'))} (${esc(state.settings.currency)})</label>
+                <input name="depositPaid" type="number" class="gf-input tabular-nums" value="${esc(v.depositPaid)}" placeholder="0" />
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('visitDate'))}</label>
+                <input name="visitDate" type="date" class="gf-input" value="${esc(v.visitDate)}" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('followupDate'))}</label>
+                <div class="flex flex-wrap gap-2 items-center">
+                  <input name="followupDate" type="date" class="gf-input w-auto flex-1 min-w-[150px]" value="${esc(v.followupDate)}" />
+                  <button type="button" onclick="this.form.followupDate.value='${todayISO()}'" class="gf-btn gf-btn-ghost py-1.5 px-2.5 text-xs">${esc(t('todayBtn'))}</button>
+                  <button type="button" onclick="this.form.followupDate.value='${addDaysISO(todayISO(), 1)}'" class="gf-btn gf-btn-ghost py-1.5 px-2.5 text-xs">${esc(t('tomorrow'))}</button>
+                  <button type="button" onclick="this.form.followupDate.value='${addDaysISO(todayISO(), 3)}'" class="gf-btn gf-btn-ghost py-1.5 px-2.5 text-xs">${esc(t('plus3d'))}</button>
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('notes'))}</label>
+                <textarea name="notes" rows="2" class="gf-input">${esc(v.notes)}</textarea>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-[var(--card-border)]">
+              <button type="button" onclick="closeModal()" class="gf-btn gf-btn-ghost">${esc(t('cancel'))}</button>
+              <button type="submit" class="gf-btn gf-btn-primary">${esc(t('save'))}</button>
+            </div>
+          </form>
+        </div>
+      `;
+      updateFormEstPrice();
+    }
+
+    function updateFormEstPrice() {
+      const f = document.getElementById('lead-form');
+      const btn = document.getElementById('use-est-btn');
+      if (!f || !btn) return;
+      if (!f.widthCm.value) { btn.textContent = ''; return; }
+      const est = calculateEstimate(f.glassType.value, f.finish.value, f.hardware.value, f.widthCm.value, f.heightCm.value || 200);
+      btn.textContent = `Est: ${fmtMoney(est.price)}`;
+      btn.dataset.price = est.price;
+    }
+    function applyEstimatedToForm() {
+      const f = document.getElementById('lead-form');
+      const btn = document.getElementById('use-est-btn');
+      if (f && btn && btn.dataset.price) f.quoteAmount.value = btn.dataset.price;
+    }
+
+    function checkDuplicatePhone(raw, ignoreId) {
+      const norm = normalizePhone(raw);
+      const box = document.getElementById('dup-warning');
+      if (!box || norm.length < 8) { if (box) box.classList.add('hidden'); return; }
+      const match = state.leads.find(l => l.id !== ignoreId && normalizePhone(l.phone) === norm);
+      if (match) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<span>⚠️ ${esc(t('duplicateWarn'))} <b>${esc(match.name)}</b></span><button type="button" onclick="closeModal(); openLeadDrawer('${match.id}')" class="gf-btn gf-btn-ghost py-1 px-2 text-xs">${esc(t('openExisting'))}</button>`;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function applySmartPaste() {
+      const text = (document.getElementById('smart-paste-input')?.value || '').trim();
+      const f = document.getElementById('lead-form');
+      if (!text || !f) return;
+      const phoneMatch = text.match(/(\+?\d[\d\s-]{7,15}\d)/);
+      if (phoneMatch) f.phone.value = phoneMatch[1].trim();
+      const dimMatch = text.match(/(\d{2,3})\s*[x×*]\s*(\d{2,3})/);
+      if (dimMatch) { f.widthCm.value = dimMatch[1]; f.heightCm.value = dimMatch[2]; }
+      const low = text.toLowerCase();
+      if (/l[\s-]?shape|corner/.test(low)) f.glassType.value = 'lshape';
+      else if (/hinge|swing/.test(low)) f.glassType.value = 'hinged';
+      else if (/fixed|partition/.test(low)) f.glassType.value = 'fixed';
+      else if (/walk/.test(low)) f.glassType.value = 'walkin';
+      else if (/fold/.test(low)) f.glassType.value = 'bifold';
+      else if (/sliding/.test(low)) f.glassType.value = 'sliding';
+      if (/black|matte/.test(low)) f.hardware.value = 'matte_black';
+      else if (/gold/.test(low)) f.hardware.value = 'brushed_gold';
+      else if (/chrome/.test(low)) f.hardware.value = 'chrome';
+      if (/frost/.test(low)) f.finish.value = 'frosted';
+      else if (/bronze|smoke/.test(low)) f.finish.value = 'bronze';
+      else if (/flut/.test(low)) f.finish.value = 'fluted';
+      const areas = ['Dubai Marina','JVC','Al Barsha','Business Bay','Mirdif','Arjan','Deira','Sharjah','Al Majaz','Ajman','Abu Dhabi','Dubai Hills','JLT','Palm'];
+      const hitArea = areas.find(a => low.includes(a.toLowerCase()));
+      if (hitArea && !f.area.value) f.area.value = hitArea;
+      if (!f.name.value) {
+        const cleaned = text.replace(phoneMatch ? phoneMatch[1] : '', '').trim().split(/\s+/).slice(0, 2).join(' ').replace(/[^a-zA-Z\u0600-\u06FF\s]/g, '').trim();
+        if (cleaned) f.name.value = cleaned;
+      }
+      f.notes.value = (f.notes.value ? f.notes.value + '\n' : '') + text;
+      updateFormEstPrice();
+      checkDuplicatePhone(f.phone.value, '');
+    }
+
+    function saveLeadForm(form, editingId) {
+      const data = {
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        source: form.source.value,
+        area: form.area.value.trim(),
+        glassType: form.glassType.value,
+        finish: form.finish.value,
+        hardware: form.hardware.value,
+        widthCm: form.widthCm.value ? Number(form.widthCm.value) : '',
+        heightCm: form.heightCm.value ? Number(form.heightCm.value) : '',
+        quoteAmount: form.quoteAmount.value ? Number(form.quoteAmount.value) : 0,
+        depositPaid: form.depositPaid.value ? Number(form.depositPaid.value) : 0,
+        visitDate: form.visitDate.value,
+        followupDate: form.followupDate.value,
+        stage: form.stage.value,
+        notes: form.notes.value.trim(),
+      };
+      if (editingId) {
+        const lead = state.leads.find(l => l.id === editingId);
+        if (lead) {
+          Object.assign(lead, data);
+          lead.logs = lead.logs || [];
+          lead.logs.unshift({ ts: todayISO() + ' ' + new Date().toTimeString().slice(0, 5), text: 'Lead details updated.' });
+        }
+      } else {
+        state.leads.unshift({
+          id: uid(),
+          isDemo: false,
+          ...data,
+          logs: [{
+            ts: todayISO() + ' ' + new Date().toTimeString().slice(0, 5),
+            text: `Lead created from ${data.source}.${state.automation.enabled ? ' Welcome auto-reply ready.' : ''}`
+          }]
+        });
+      }
+      saveState();
+      closeModal();
+      showToast(t('leadSaved'), 'ok');
+      render();
+      if (editingId && currentDrawerLeadId === editingId) openLeadDrawer(editingId);
+    }
+
+    // =========================================================================
+    // QUICK PRICE CALCULATOR MODAL
+    // =========================================================================
+    function openQuoteCalculatorModal() {
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="gf-card w-full max-w-md p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+              <h3 class="text-base font-bold">${esc(t('quickPrice'))}</h3>
+              <button onclick="closeModal()" class="p-1 cursor-pointer">${ICONS.close}</button>
+            </div>
+            <div class="space-y-3" id="calc-fields">
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('glassType'))}</label>
+                <select id="calc-type" class="gf-input" onchange="updateCalcModal()">
+                  ${GLASS_TYPES.map(g => `<option value="${g.id}">${esc(t('type_' + g.id))}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('finish'))}</label>
+                <select id="calc-finish" class="gf-input" onchange="updateCalcModal()">
+                  ${GLASS_FINISHES.map(f => `<option value="${f.id}">${esc(t('fin_' + f.id))}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('hardware'))}</label>
+                <select id="calc-hw" class="gf-input" onchange="updateCalcModal()">
+                  ${HARDWARE_COLORS.map(h => `<option value="${h.id}">${esc(t('hw_' + h.id))}</option>`).join('')}
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('widthCm'))}</label>
+                  <input id="calc-w" type="number" value="150" class="gf-input tabular-nums" oninput="updateCalcModal()" />
+                </div>
+                <div>
+                  <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('heightCm'))}</label>
+                  <input id="calc-h" type="number" value="200" class="gf-input tabular-nums" oninput="updateCalcModal()" />
+                </div>
+              </div>
+            </div>
+            <div class="gf-surface p-4 text-center space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">${esc(t('estPrice'))} (<span id="calc-sqm">3.00</span> m²)</div>
+              <div id="calc-total" class="text-2xl font-bold tabular-nums" style="color: var(--success)">AED 1,710</div>
+            </div>
+            <div class="flex gap-2 justify-end">
+              <button onclick="copyCalcQuote()" class="gf-btn gf-btn-ghost">${ICONS.copy}<span>${esc(t('copyQuote'))}</span></button>
+              <button onclick="applyCalcToNewLead()" class="gf-btn gf-btn-primary">${esc(t('calcApply'))}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      updateCalcModal();
+    }
+    function updateCalcModal() {
+      const gt = document.getElementById('calc-type').value;
+      const fin = document.getElementById('calc-finish').value;
+      const hw = document.getElementById('calc-hw').value;
+      const w = document.getElementById('calc-w').value;
+      const h = document.getElementById('calc-h').value;
+      const est = calculateEstimate(gt, fin, hw, w, h);
+      document.getElementById('calc-sqm').textContent = est.sqm;
+      document.getElementById('calc-total').textContent = fmtMoney(est.price);
+    }
+    function copyCalcQuote() {
+      const gt = document.getElementById('calc-type').value;
+      const fin = document.getElementById('calc-finish').value;
+      const hw = document.getElementById('calc-hw').value;
+      const w = document.getElementById('calc-w').value;
+      const h = document.getElementById('calc-h').value;
+      const est = calculateEstimate(gt, fin, hw, w, h);
+      copyText(`*${state.settings.businessName} — Estimate*\n• ${t('type_' + gt)}\n• ${t('fin_' + fin)} | ${t('hw_' + hw)}\n• Size: ${w}×${h} cm (${est.sqm} m²)\n• Price: *${fmtMoney(est.price)}* (incl. supply & installation)\n📍 Please share your location for a free site measurement!`);
+    }
+    function applyCalcToNewLead() {
+      const gt = document.getElementById('calc-type').value;
+      const fin = document.getElementById('calc-finish').value;
+      const hw = document.getElementById('calc-hw').value;
+      const w = Number(document.getElementById('calc-w').value);
+      const h = Number(document.getElementById('calc-h').value);
+      const est = calculateEstimate(gt, fin, hw, w, h);
+      openAddLeadModal({ glassType: gt, finish: fin, hardware: hw, widthCm: w, heightCm: h, quoteAmount: est.price });
+    }
+
+    // =========================================================================
+    // LEAD DETAIL DRAWER
+    // =========================================================================
+    let currentDrawerLeadId = null;
+
+    function openLeadDrawer(leadId) {
+      const l = state.leads.find(x => x.id === leadId);
+      if (!l) return;
+      currentDrawerLeadId = leadId;
+      const bal = Math.max(0, Number(l.quoteAmount || 0) - Number(l.depositPaid || 0));
+      const tel = normalizePhone(l.phone);
+
+      document.getElementById('drawer-root').innerHTML = `
+        <div class="drawer-backdrop" onclick="if(event.target===this) closeDrawer()">
+          <div class="drawer-panel shadow-2xl">
+            <!-- Header -->
+            <div class="p-4 border-b border-[var(--border)] flex items-start justify-between gap-2 shrink-0">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h2 class="text-base font-bold truncate">${esc(l.name)}</h2>
+                  ${sourceBadge(l.source)}
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(l.phone)}${l.area ? ' · ' + esc(l.area) : ''}</div>
+              </div>
+              <button onclick="closeDrawer()" class="p-1 cursor-pointer text-[var(--muted-foreground)]">${ICONS.close}</button>
+            </div>
+
+            <!-- Body -->
+            <div class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-4">
+              <!-- Quick actions -->
+              <div class="flex flex-wrap gap-2">
+                <button onclick="openWhatsAppForLead('${l.id}', pickBestFollowupMessage(state.leads.find(x=>x.id==='${l.id}')), 'Opened WhatsApp quick reply.')" class="gf-btn gf-btn-wa flex-1">${ICONS.wa}<span>${esc(t('sendWhatsApp'))}</span></button>
+                <a href="tel:+${esc(tel)}" class="gf-btn gf-btn-ghost">${ICONS.phone}<span>${esc(t('call'))}</span></a>
+                <button onclick="copyQuoteForLead('${l.id}')" class="gf-btn gf-btn-ghost">${ICONS.copy}<span>${esc(t('copyQuote'))}</span></button>
+              </div>
+
+              <!-- Stage & Follow-up -->
+              <div class="gf-surface p-3 space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('stage'))}</label>
+                    <select class="gf-input text-xs" onchange="quickChangeStage('${l.id}', this.value)">
+                      ${STAGES.map(s => `<option value="${s.id}" ${l.stage === s.id ? 'selected' : ''}>${esc(t('stage_' + s.id))}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="text-xs text-[var(--muted-foreground)] block mb-1">${esc(t('followupDate'))}</label>
+                    <input type="date" class="gf-input text-xs" value="${esc(l.followupDate || '')}" onchange="updateLeadField('${l.id}', 'followupDate', this.value)" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="rescheduleLead('${l.id}', 0)" class="gf-btn gf-btn-ghost py-1 px-2 text-xs">${esc(t('todayBtn'))}</button>
+                  <button onclick="rescheduleLead('${l.id}', 1)" class="gf-btn gf-btn-ghost py-1 px-2 text-xs">${esc(t('tomorrow'))}</button>
+                  <button onclick="rescheduleLead('${l.id}', 3)" class="gf-btn gf-btn-ghost py-1 px-2 text-xs">${esc(t('plus3d'))}</button>
+                  <button onclick="rescheduleLead('${l.id}', 7)" class="gf-btn gf-btn-ghost py-1 px-2 text-xs">${esc(t('nextWeek'))}</button>
+                </div>
+              </div>
+
+              <!-- Specs & Money -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="gf-surface p-2.5">
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(t('quote'))}</div>
+                  <div class="text-sm font-bold tabular-nums">${esc(fmtMoney(l.quoteAmount || 0))}</div>
+                </div>
+                <div class="gf-surface p-2.5">
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(t('deposit'))}</div>
+                  <div class="text-sm font-bold tabular-nums" style="color:var(--success)">${esc(fmtMoney(l.depositPaid || 0))}</div>
+                </div>
+                <div class="gf-surface p-2.5">
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(t('balance'))}</div>
+                  <div class="text-sm font-bold tabular-nums" style="color:${bal > 0 ? 'var(--warning)' : 'var(--foreground)'}">${esc(fmtMoney(bal))}</div>
+                </div>
+              </div>
+
+              <div class="gf-surface p-3 text-xs space-y-1.5">
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('glassType'))}</span><span class="font-medium">${esc(t('type_' + l.glassType))}</span></div>
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('finish'))}</span><span class="font-medium">${esc(t('fin_' + l.finish))}</span></div>
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('hardware'))}</span><span class="font-medium">${esc(t('hw_' + l.hardware))}</span></div>
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('size'))}</span><span class="font-medium tabular-nums">${l.widthCm && l.heightCm ? `${l.widthCm} × ${l.heightCm} cm` : 'TBD'}</span></div>
+                ${l.visitDate ? `<div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('visitDate'))}</span><span class="font-medium">${esc(formatDateShort(l.visitDate))}</span></div>` : ''}
+                ${l.notes ? `<div class="pt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed">${esc(l.notes)}</div>` : ''}
+              </div>
+
+              <!-- WhatsApp Template Picker -->
+              <div class="space-y-2">
+                <div class="text-xs font-bold">${esc(t('waTemplates'))}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  ${state.templates.map(tpl => `
+                    <button onclick="sendTemplateToLead('${l.id}', '${tpl.id}')" class="gf-btn gf-btn-ghost justify-start text-xs py-2 px-2.5 truncate">
+                      <span style="color: var(--success)">${ICONS.wa}</span>
+                      <span class="truncate">${esc(tpl.name)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Activity Log -->
+              <div class="space-y-2">
+                <div class="text-xs font-bold">${esc(t('activityLog'))}</div>
+                <form onsubmit="event.preventDefault(); addLeadNote('${l.id}', this);" class="flex gap-2">
+                  <input name="note" class="gf-input text-xs flex-1" placeholder="${esc(t('addNote'))}" />
+                  <button type="submit" class="gf-btn gf-btn-secondary text-xs">${esc(t('logNote'))}</button>
+                </form>
+                <div class="space-y-1.5">
+                  ${(l.logs || []).map(item => `
+                    <div class="gf-surface px-3 py-2 text-xs">
+                      <div class="text-[var(--muted-foreground)] tabular-nums mb-0.5">${esc(item.ts)}</div>
+                      <div>${esc(item.text)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-3 border-t border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+              <button onclick="confirmDeleteLead('${l.id}')" class="gf-btn gf-btn-danger text-xs">${ICONS.trash}<span>${esc(t('delete'))}</span></button>
+              <button onclick="openAddLeadModal({id:'${l.id}'})" class="gf-btn gf-btn-secondary text-xs">${esc(t('edit'))}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeDrawer() {
+      currentDrawerLeadId = null;
+      document.getElementById('drawer-root').innerHTML = '';
+    }
+    function updateLeadField(leadId, key, val) {
+      const l = state.leads.find(x => x.id === leadId);
+      if (!l) return;
+      l[key] = val;
+      saveState();
+      showToast(t('rescheduledToast'), 'ok');
+      render();
+      if (currentDrawerLeadId === leadId) openLeadDrawer(leadId);
+    }
+    function sendTemplateToLead(leadId, tplId) {
+      const l = state.leads.find(x => x.id === leadId);
+      const tpl = state.templates.find(x => x.id === tplId);
+      if (!l || !tpl) return;
+      openWhatsAppForLead(leadId, renderTemplateText(tpl.body, l), `Sent WhatsApp template: "${tpl.name}".`);
+    }
+    function copyQuoteForLead(leadId) {
+      const l = state.leads.find(x => x.id === leadId);
+      const tpl = state.templates.find(x => x.id === 'tpl_quote') || state.templates[0];
+      if (l && tpl) copyText(renderTemplateText(tpl.body, l));
+    }
+    function addLeadNote(leadId, form) {
+      const txt = form.note.value.trim();
+      if (!txt) return;
+      const l = state.leads.find(x => x.id === leadId);
+      if (!l) return;
+      l.logs = l.logs || [];
+      l.logs.unshift({ ts: todayISO() + ' ' + new Date().toTimeString().slice(0, 5), text: txt });
+      form.note.value = '';
+      saveState();
+      openLeadDrawer(leadId);
+    }
+    function confirmDeleteLead(leadId) {
+      const l = state.leads.find(x => x.id === leadId);
+      if (!l) return;
+      showConfirmModal(`${t('delete')} "${l.name}"?`, () => {
+        state.leads = state.leads.filter(x => x.id !== leadId);
+        closeDrawer();
+        saveState();
+        showToast(t('deletedToast'), 'ok');
+        render();
+      });
+    }
+
+    // =========================================================================
+    // MAIN RENDER & KEYBOARD SHORTCUTS
+    // =========================================================================
+    function render() {
+      renderChrome();
+      const main = document.getElementById('app-main');
+      if (state.activeTab === 'today') main.innerHTML = renderTodayView();
+      else if (state.activeTab === 'leads') main.innerHTML = renderLeadsView();
+      else if (state.activeTab === 'pipeline') main.innerHTML = renderPipelineView();
+      else if (state.activeTab === 'auto') main.innerHTML = renderAutoView();
+      else if (state.activeTab === 'reports') main.innerHTML = renderReportsView();
+      else if (state.activeTab === 'settings') main.innerHTML = renderSettingsView();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeDrawer();
+      } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        if (state.activeTab !== 'leads') setTab('leads');
+        setTimeout(() => document.getElementById('lead-search-input')?.focus(), 50);
+      }
+    });
+
+    // Boot
+    render();
+
+    // Register offline Service Worker for iPhone / Android Home Screen PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
