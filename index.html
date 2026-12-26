@@ -985,7 +985,7 @@
         filterStage: 'all',
         settings: {
           businessName: 'Emerald Shower Glass',
-          ownerPhone: '+971 50 000 0000',
+          ownerPhone: '+971 56 784 9171',
           currency: 'AED',
           countryCode: '971',
           defaultFollowupDays: 2,
@@ -1000,7 +1000,7 @@
           askLocation: true,
           includeMedia: true,
           includeAutoPrice: true,
-          welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nHere are our latest shower glass designs & installation videos:\n{media_links}\n\n💰 *Starting Prices (10mm Tempered Safety Glass):*\n• Sliding Door: from {currency} 1,100\n• Hinged Frameless Door: from {currency} 950\n• Fixed Partition: from {currency} 650\n• L-Shape Enclosure: from {currency} 1,450\n\nFor an exact quote & *FREE Site Measurement*, please share:\n1️⃣ Your *Location / Area* (or Google Maps pin)\n2️⃣ Approximate bathroom *width* (or a quick photo)\n3️⃣ Preferred color (Matte Black / Gold / Chrome)`,
+          welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nHere are our latest shower glass designs & installation videos:\n{media_links}\n\n💰 *Starting Prices (10mm Tempered Safety Glass):*\n• Sliding Door: from {currency} 1,100\n• Hinged Frameless Door: from {currency} 950\n• Fixed Partition: from {currency} 650\n• L-Shape Enclosure: from {currency} 1,450\n\nFor an exact quote & *FREE Site Measurement*, please share:\n1️⃣ Your *Location / Area* (or Google Maps pin)\n2️⃣ Approximate bathroom *width* (or a quick photo)\n3️⃣ Preferred color (Matte Black / Gold / Chrome)\n\n📞 Call/WhatsApp: {owner_phone}`,
           mediaItems: [
             { id: 'm1', type: 'Video', title: 'Frameless Sliding Shower Installation (30s Reel)', url: 'https://instagram.com/yourpage/sliding-reel' },
             { id: 'm2', type: 'Photo', title: 'Matte Black & Brushed Gold Gallery (2026)', url: 'https://drive.google.com/your-shower-glass-gallery' },
@@ -1042,7 +1042,7 @@
           {
             id: 'tpl_welcome',
             name: 'Welcome + Photos + Ask Location',
-            body: `Salam {name}! Thank you for contacting {business} ✨\n\nHere are our latest shower glass photos & installation videos:\n{media_links}\n\nTo share an exact quote & book a *free measurement*, please send:\n📍 Your Location / Area\n📐 Approximate size or bathroom photo\n🎨 Hardware color (Matte Black / Gold / Chrome)`
+            body: `Salam {name}! Thank you for contacting {business} ✨\n\nHere are our latest shower glass photos & installation videos:\n{media_links}\n\nTo share an exact quote & book a *free measurement*, please send:\n📍 Your Location / Area\n📐 Approximate size or bathroom photo\n🎨 Hardware color (Matte Black / Gold / Chrome)\n📞 {owner_phone}`
           },
           {
             id: 'tpl_visit',
@@ -1052,7 +1052,7 @@
           {
             id: 'tpl_quote',
             name: 'Send Official Quotation',
-            body: `Salam {name}, thank you for the visit!\n\n*Quotation — {business}*\n• Style: {type}\n• Glass: {finish}\n• Hardware: {hardware}\n• Size: {size}\n• Total Price: *{amount}* (incl. supply & installation)\n\n50% advance to start glass tempering. Delivery & installation in 4–6 working days. Reply to confirm your slot!`
+            body: `Salam {name}, thank you for the visit!\n\n*Quotation — {business}*\n• Style: {type}\n• Glass: {finish}\n• Hardware: {hardware}\n• Size: {size}\n• Total Price: *{amount}* (incl. supply & installation)\n\n50% advance to start glass tempering. Delivery & installation in 4–6 working days. Reply to confirm your slot!\n📞 Call/WhatsApp: {owner_phone}`
           },
           {
             id: 'tpl_followup',
@@ -1067,7 +1067,7 @@
           {
             id: 'tpl_urdu',
             name: 'Urdu / Roman Urdu Follow-up',
-            body: `Salam {name} bhai/madam! Aap ne shower glass ({type}) ke baare mein poochha tha ({amount}). Agar koi sawal ho ya free site measurement schedule karni ho to please apni location bhej dein. Shukriya! — {business}`
+            body: `Salam {name} bhai/madam! Aap ne shower glass ({type}) ke baare mein poochha tha ({amount}). Agar koi sawal ho ya free site measurement schedule karni ho to please apni location bhej dein. Shukriya! — {business} ({owner_phone})`
           }
         ],
         leads: createDemoLeads(),
@@ -1084,6 +1084,9 @@
         const mergedSettings = { ...base.settings, ...(parsed.settings || {}) };
         if (!mergedSettings.businessName || mergedSettings.businessName === 'Premium Shower Glass') {
           mergedSettings.businessName = 'Emerald Shower Glass';
+        }
+        if (!mergedSettings.ownerPhone || mergedSettings.ownerPhone === '+971 50 000 0000') {
+          mergedSettings.ownerPhone = '+971 56 784 9171';
         }
         return {
           ...base,
@@ -1138,6 +1141,7 @@
       const sizeStr = (lead?.widthCm && lead?.heightCm) ? `${lead.widthCm}×${lead.heightCm} cm` : 'TBD';
       return String(rawText || '')
         .replace(/\{business\}/g, state.settings.businessName || 'Our Team')
+        .replace(/\{owner_phone\}/g, state.settings.ownerPhone || '+971 56 784 9171')
         .replace(/\{currency\}/g, state.settings.currency || 'AED')
         .replace(/\{media_links\}/g, mediaText || '(Add photo/video links in Auto-Reply tab)')
         .replace(/\{name\}/g, lead?.name || 'there')

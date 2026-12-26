@@ -39,6 +39,7 @@ function loadConfig() {
   }
   return {
     business: 'Emerald Shower Glass',
+    ownerPhone: '+971 56 784 9171',
     currency: 'AED',
     automation: {
       enabled: true,
