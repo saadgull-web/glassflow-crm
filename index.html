@@ -1004,15 +1004,15 @@
           askLocation: true,
           includeMedia: true,
           includeAutoPrice: true,
-          welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nHere are our real shower glass designs & catalogue:\n{media_links}\n\n💰 *Official Prices (10mm Tempered Safety Glass):*\n• Small Fixed Partition: *{currency} 750*\n• Large Fixed Partition: *{currency} 1,100*\n• 1 Fixed + 1 Sliding Door: *{currency} 1,750*\n• Hinged Partition (Door + Fixed): *{currency} 1,750*\n• Box Partition Hinged (100×80 / 100×90): *{currency} 1,770*\n• 3-Piece Sliding Partition: *{currency} 2,200*\n\nFor an exact quote & *FREE Site Measurement*, please share:\n1️⃣ Your *Location / Area* (or Google Maps pin)\n2️⃣ Approximate bathroom *size* (or a quick photo)\n3️⃣ Preferred color (Matte Black / Gold / Bronze / Chrome)\n\n📞 Call/WhatsApp: {owner_phone} | {secondary_phone}`,
+          welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nPlease check our 10 real shower glass designs here:\n{media_links}\n\nWhich design do you like? Just reply with the *Design Number (#1 to #10)* and I will share the exact price for your bathroom! 😊\n\n📞 Call/WhatsApp: {owner_phone} | {secondary_phone}`,
           mediaItems: [
-            { id: 'm1', type: 'Gallery', title: 'Emerald Shower Glass — Full Photo Catalogue (10 Real Designs)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery.html' },
-            { id: 'm2', type: 'Photo', title: '3-Piece Fluted Sliding (Brushed Gold) — AED 2,200', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-9.jpg' },
-            { id: 'm3', type: 'Photo', title: '1 Fixed + 1 Sliding Door (Brushed Gold) — AED 1,750', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-3.jpg' },
-            { id: 'm4', type: 'Photo', title: 'Box Partition Hinged 100×80/90 — AED 1,770', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-2.jpg' },
+            { id: 'm1', type: 'Gallery', title: 'Emerald Shower Glass — 10 Real Designs (Select #1 to #10)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery.html' },
+            { id: 'm2', type: 'Photo', title: 'Design #1 — 3-Piece Fluted Sliding (Brushed Gold)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-9.jpg' },
+            { id: 'm3', type: 'Photo', title: 'Design #2 — 1 Fixed + 1 Sliding Door (Brushed Gold)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-3.jpg' },
+            { id: 'm4', type: 'Photo', title: 'Design #6 — Box Partition Hinged (100×80 / 100×90)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-2.jpg' },
             { id: 'm5', type: 'Website', title: 'Emerald Builders Official Website', url: 'https://www.emeraldbuildersae.com' }
           ],
-          priceVersion: 2,
+          priceVersion: 3,
           rateCard: {
             sliding: { baseSqm: 580, minPrice: 1750 },
             hinged: { baseSqm: 580, minPrice: 1750 },
@@ -1100,7 +1100,7 @@
         }
         const loadedMedia = Array.isArray(parsed.automation?.mediaItems) ? parsed.automation.mediaItems : base.automation.mediaItems;
         const hasPlaceholderMedia = loadedMedia.some(m => /yourpage\/sliding-reel|your-shower-glass-gallery|your-catalogue-pdf/.test(m.url || ''));
-        const needsPriceUpgrade = !parsed.automation || (parsed.automation.priceVersion || 1) < 2;
+        const needsPriceUpgrade = !parsed.automation || (parsed.automation.priceVersion || 1) < 3;
         return {
           ...base,
           ...parsed,
@@ -1108,7 +1108,7 @@
           automation: {
             ...base.automation,
             ...(parsed.automation || {}),
-            priceVersion: 2,
+            priceVersion: 3,
             welcomeMessage: needsPriceUpgrade ? base.automation.welcomeMessage : (parsed.automation?.welcomeMessage || base.automation.welcomeMessage),
             rateCard: needsPriceUpgrade
               ? base.automation.rateCard
@@ -1918,8 +1918,8 @@
 
       // Right column: Interactive Bot Simulator + Rate Card + Meta API
       const simHistory = state.simMessages.length ? state.simMessages : [
-        { role: 'customer', text: 'Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video' },
-        { role: 'bot', text: generateBotReply('Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video') }
+        { role: 'customer', text: 'Hi, saw your Facebook ad. Please send shower glass photos.' },
+        { role: 'bot', text: generateBotReply('Hi, saw your Facebook ad. Please send shower glass photos.') }
       ];
 
       const simulatorCard = `
@@ -1930,10 +1930,10 @@
           </div>
           <div class="flex flex-wrap gap-1.5">
             ${[
-              'Price for sliding glass 150x200 matte black?',
-              'Send video & photos for L-shape corner 180x200',
-              'Need frosted fixed partition 100x200 gold',
-              'Location: JVC Dubai, free visit?'
+              'Send shower glass photos please',
+              'I select Design #6 (box partition)',
+              'I like Design #1, too expensive, budget 1950',
+              'I have 2 bathrooms, best discount?'
             ].map(sample => `
               <button onclick="sendSimMessage('${sample.replace(/'/g, "\\'")}')" class="gf-btn gf-btn-ghost py-1 px-2 text-xs">${esc(sample.slice(0, 30))}…</button>
             `).join('')}
@@ -2029,57 +2029,95 @@
       `;
     }
 
+    const DESIGN_SPECS = {
+      1: { title: '3-Piece Fluted Sliding — Brushed Gold', price: 2200, floor: 1980, glassType: 'bifold', hardware: 'brushed_gold', finish: 'fluted' },
+      2: { title: '1 Fixed + 1 Sliding Door — Brushed Gold', price: 1750, floor: 1580, glassType: 'sliding', hardware: 'brushed_gold', finish: 'clear10' },
+      3: { title: 'Matte Black Framed Walk-In Partition', price: 750, floor: 680, glassType: 'fixed', hardware: 'matte_black', finish: 'clear10' },
+      4: { title: 'Brushed Gold Hinged Partition', price: 1750, floor: 1580, glassType: 'hinged', hardware: 'brushed_gold', finish: 'clear10' },
+      5: { title: '1 Fixed + 1 Sliding — Antique Bronze', price: 1750, floor: 1580, glassType: 'sliding', hardware: 'rose_gold', finish: 'clear10' },
+      6: { title: 'Box Partition Hinged (100×80 / 100×90)', price: 1770, floor: 1600, glassType: 'lshape', hardware: 'brushed_nickel', finish: 'clear10' },
+      7: { title: '1 Fixed + 1 Sliding — Copper Bronze', price: 1750, floor: 1580, glassType: 'sliding', hardware: 'rose_gold', finish: 'clear10' },
+      8: { title: 'Matte Black Fixed Glass Screen (Large)', price: 1100, floor: 990, glassType: 'walkin', hardware: 'matte_black', finish: 'clear10' },
+      9: { title: 'Gold Hinged Partition — Full View', price: 1750, floor: 1580, glassType: 'hinged', hardware: 'brushed_gold', finish: 'clear10' },
+      10: { title: 'Matte Black Hinged Partition', price: 1750, floor: 1580, glassType: 'hinged', hardware: 'matte_black', finish: 'clear10' },
+    };
+
+    const MINDSETS = [
+      { id: 'none', en: 'Not set yet', ur: 'ابھی طے نہیں' },
+      { id: 'price_high', en: 'Price feels high', ur: 'قیمت زیادہ لگ رہی ہے' },
+      { id: 'bargain', en: 'Bargaining / Lower offer', ur: 'بارگیننگ / کم ریٹ مانگا' },
+      { id: 'family', en: 'Checking family / contractor', ur: 'گھر والوں / کنٹریکٹر سے مشورہ' },
+      { id: 'multi', en: '2+ Bathrooms (Bundle)', ur: '2 یا زیادہ باتھ رومز' },
+      { id: 'ready', en: 'Ready to confirm', ur: 'ڈن کرنے کو تیار' },
+    ];
+
+    function detectDesignFromText(low) {
+      const numMatch = low.match(/(?:design\s*#?|#)\s*(10|[1-9])\b/);
+      if (numMatch) {
+        const id = Number(numMatch[1]);
+        if (DESIGN_SPECS[id]) return { id, ...DESIGN_SPECS[id] };
+      }
+      if (/3[\s-]?piece|three[\s-]?piece|flut|reed|double/.test(low)) return { id: 1, ...DESIGN_SPECS[1] };
+      if (/box|corner|l[\s-]?shape|100\s*[x×*]\s*(80|90)/.test(low)) return { id: 6, ...DESIGN_SPECS[6] };
+      if (/small\s*fix/.test(low)) return { id: 3, ...DESIGN_SPECS[3] };
+      if (/large\s*fix|big\s*fix/.test(low)) return { id: 8, ...DESIGN_SPECS[8] };
+      if (/hinge|swing/.test(low)) return { id: 4, ...DESIGN_SPECS[4] };
+      if (/sliding|slide/.test(low)) return { id: 2, ...DESIGN_SPECS[2] };
+      return null;
+    }
+
     function generateBotReply(userMsg) {
       const low = String(userMsg || '').toLowerCase();
-      const dimMatch = low.match(/(\d{2,3})\s*[x×*]\s*(\d{2,3})/);
       const hasLocation = /(dubai|jvc|marina|barsha|sharjah|ajman|abu dhabi|deira|mirdif|arjan|business bay|hills|location|pin)/.test(low);
-
-      let matched = null;
-      if (/3[\s-]?piece|three[\s-]?piece|flut|reed|double/.test(low)) {
-        matched = { label: '3-Piece Sliding Partition (incl. Fluted Glass)', price: 2200 };
-      } else if (/box|corner|l[\s-]?shape|100\s*[x×*]\s*(80|90)/.test(low)) {
-        matched = { label: 'Box Partition — Hinged (100×80 / 100×90 cm)', price: 1770 };
-      } else if (/small\s*fix/.test(low)) {
-        matched = { label: 'Small Fixed Partition', price: 750 };
-      } else if (/large\s*fix|big\s*fix/.test(low)) {
-        matched = { label: 'Large Fixed Partition', price: 1100 };
-      } else if (/hinge|swing/.test(low)) {
-        matched = { label: 'Hinged Partition (Door + Fixed Panel)', price: 1750 };
-      } else if (/sliding|slide/.test(low)) {
-        matched = { label: '1 Fixed + 1 Sliding Door', price: 1750 };
-      } else if (/fixed|partition|panel|walk[\s-]?in/.test(low)) {
-        matched = { label: 'Fixed Partition (Small AED 750 / Large AED 1,100)', price: 750 };
-      }
+      const isBargain = /(expensive|too high|discount|last price|final price|best price|reduce|kam|budget|offer|less|deal)/.test(low);
+      const isMulti = /(\b[2-9]\s*(bath|bathroom|shower|washroom|piece)|two\s*bath|three\s*bath|villa|multiple)/.test(low);
+      const offerMatch = low.match(/(?:budget|offer|pay|aed|dirham|around|max|only)\s*(?:is|of|around|about|:|=|-)?\s*(\d{3,4})|(\d{3,4})\s*(?:aed|dirham|dhs)/);
+      const clientOffer = offerMatch ? Number(offerMatch[1] || offerMatch[2]) : null;
+      const selected = detectDesignFromText(low);
 
       let parts = [];
-      parts.push(`Salam! Thank you for contacting ${state.settings.businessName} ✨`);
 
-      if (state.automation.includeMedia && state.automation.mediaItems.length) {
-        parts.push(`📸 *Photos & Catalogue:*\n${mediaLinksText()}`);
-      }
-
-      if (state.automation.includeAutoPrice && (matched || dimMatch || /price|rate|cost|how much|quote|qeemat/.test(low))) {
-        if (matched) {
-          parts.push(`💰 *${matched.label}:*\n• Price: *${fmtMoney(matched.price)}* (supply + installation)`);
+      // Step 3: Mindset & Negotiation Handling
+      if (isMulti) {
+        parts.push(`Salam! Wonderful — for *2+ bathrooms*, we can offer a *special package discount* (AED 100–150 off per partition) plus FREE laser site measurement & priority installation! ✨`);
+        parts.push(`Please share:\n1) Your *Location / Area*\n2) Which Design # you prefer for each bathroom\nOur team will confirm your best package deal right away!`);
+      } else if (isBargain) {
+        const ref = selected || { id: 2, ...DESIGN_SPECS[2] };
+        const std = ref.price;
+        const floor = ref.floor;
+        if (clientOffer && clientOffer >= std) {
+          parts.push(`Perfect! *${fmtMoney(clientOffer)}* works great for *Design #${ref.id} (${ref.title})*! ✅\nPlease share your location pin & preferred time so we can book your FREE laser measurement and confirm.`);
+        } else if (clientOffer && clientOffer >= floor) {
+          const mid = Math.round((std + clientOffer) / 2 / 10) * 10;
+          parts.push(`Thank you for sharing your budget (${fmtMoney(clientOffer)}) for *Design #${ref.id} (${ref.title})*! 😊\n\nOur standard rate is *${fmtMoney(std)}* (incl. 10mm tempered glass, heavy-duty hardware, silicone sealing & installation). To close your slot today, I can offer a special price of *${fmtMoney(mid)}*. Shall we book your free measurement?`);
+          parts.push(`*(Internal Coach Note: Client offer ${fmtMoney(clientOffer)} is ABOVE your safe floor ${fmtMoney(floor)} — safe to negotiate between ${fmtMoney(clientOffer)} and ${fmtMoney(mid)} to win the deal!)*`);
+        } else if (clientOffer && clientOffer < floor) {
+          parts.push(`I really appreciate your offer of *${fmtMoney(clientOffer)}*, thank you! 🙏\nFor *Design #${ref.id}*, we use genuine 10mm tempered safety glass, stainless hardware & full installation warranty — so ${fmtMoney(clientOffer)} is below our material cost. The best final discount I can request for you is *${fmtMoney(floor)}*. Would that work?`);
+          parts.push(`*(Internal Coach Note: Offer ${fmtMoney(clientOffer)} is BELOW your floor ${fmtMoney(floor)}. Hold firm or approve manually before agreeing.)*`);
+        } else {
+          const best = Math.round(((std + floor) / 2) / 10) * 10;
+          parts.push(`We understand! For *Design #${ref.id}*, the standard rate is *${fmtMoney(std)}*. Since we include 10mm tempered glass, supply, installation & free laser measurement, what budget do you have in mind? I can check a special closing offer around *${fmtMoney(best)}* for you if we confirm this week. 😊`);
         }
-        parts.push(
-          `📋 *Official Prices (${state.settings.currency}):*\n` +
-          `• Small Fixed Partition: *${fmtMoney(750)}*\n` +
-          `• Large Fixed Partition: *${fmtMoney(1100)}*\n` +
-          `• 1 Fixed + 1 Sliding Door: *${fmtMoney(1750)}*\n` +
-          `• Hinged Partition (Door + Fixed): *${fmtMoney(1750)}*\n` +
-          `• Box Partition Hinged (100×80 / 100×90): *${fmtMoney(1770)}*\n` +
-          `• 3-Piece Sliding Partition: *${fmtMoney(2200)}*`
-        );
+      } else if (selected) {
+        // Step 2: Client selected a specific design -> quote ONLY that design!
+        parts.push(`Great choice! ✨ You selected *Design #${selected.id}: ${selected.title}*`);
+        parts.push(`💰 *Price:* *${fmtMoney(selected.price)}*\n(Includes 10mm tempered safety glass, hardware, supply & installation)`);
+        parts.push(`📍 Please share your *Location / Area* (or a quick bathroom photo) and let us know if you'd like us to arrange a *FREE site measurement*!`);
+        parts.push(`*(Internal Coach Note: Secret floor limit is ${fmtMoney(selected.floor)} — never reveal upfront. Wait for client reaction/budget first.)*`);
+      } else {
+        // Step 1: Photo-First! Send photos ONLY — NO full price list dump!
+        parts.push(`Salam! Thank you for contacting ${state.settings.businessName} ✨`);
+        if (state.automation.includeMedia && state.automation.mediaItems.length) {
+          parts.push(`📸 *Please check our 10 real shower glass designs:*\n${mediaLinksText()}`);
+        }
+        parts.push(`Which design do you like? Just reply with the *Design Number (#1 to #10)* and I'll share the exact price for your bathroom! 😊`);
       }
 
-      if (state.automation.askLocation && !hasLocation) {
-        parts.push(`📍 To confirm an exact quote & book a *FREE Site Measurement*, please send:\n1) Your *Location / Area* (or Google Maps pin)\n2) A quick photo of your bathroom\n3) Your preferred day/time`);
-      } else if (hasLocation) {
-        parts.push(`✅ Great! We cover your area for *FREE laser measurement*. Please share your exact building name / villa number and best time so our team can visit you!`);
+      if (hasLocation) {
+        parts.push(`✅ Great! We cover your area for *FREE laser measurement*. Share your building/villa number & best visit time.`);
       }
 
-      parts.push(`📞 Call/WhatsApp: ${state.settings.ownerPhone} | ${state.settings.secondaryPhone || '+971 54 171 8435'}`);
+      parts.push(`📞 ${state.settings.ownerPhone} | ${state.settings.secondaryPhone || '+971 54 171 8435'}`);
       return parts.join('\n\n');
     }
 
@@ -2087,11 +2125,11 @@
       if (!state.simMessages.length) {
         state.simMessages.push({
           role: 'customer',
-          text: 'Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video'
+          text: 'Hi, saw your Facebook ad. Please send shower glass photos.'
         });
         state.simMessages.push({
           role: 'bot',
-          text: generateBotReply('Hi, saw your Facebook ad. Price for sliding shower glass 150x200 matte black? Send pics/video')
+          text: generateBotReply('Hi, saw your Facebook ad. Please send shower glass photos.')
         });
       }
       state.simMessages.push({ role: 'customer', text });
@@ -2822,6 +2860,9 @@
                 ${l.notes ? `<div class="pt-2 border-t border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed">${esc(l.notes)}</div>` : ''}
               </div>
 
+              <!-- Deal Closer & Negotiation Assistant -->
+              ${buildNegotiationPanel(l)}
+
               <!-- WhatsApp Template Picker -->
               <div class="space-y-2">
                 <div class="text-xs font-bold">${esc(t('waTemplates'))}</div>
@@ -2861,6 +2902,179 @@
           </div>
         </div>
       `;
+    }
+
+    function buildNegotiationPanel(l) {
+      const std = Number(l.quoteAmount || (l.designId && DESIGN_SPECS[l.designId]?.price) || 1750);
+      const defaultFloor = (l.designId && DESIGN_SPECS[l.designId]?.floor) || Math.round((std * 0.9) / 10) * 10;
+      const floor = Number(l.floorPrice || defaultFloor);
+      const offer = l.clientOffer ? Number(l.clientOffer) : 0;
+      const mindset = l.mindset || 'none';
+      const mid = offer > 0 ? Math.round(((std + Math.max(offer, floor)) / 2) / 10) * 10 : Math.round(((std + floor) / 2) / 10) * 10;
+
+      let adviceClass = 'badge-info';
+      let adviceText = state.lang === 'ur'
+        ? `پہلے کسٹمر سے ڈیزائن (#1 تا #10) سلیکٹ کروائیں اور پھر صرف اسی کی قیمت دیں (${fmtMoney(std)})۔`
+        : `Step 1: Get client to pick a Design (#1–#10). Step 2: Quote ${fmtMoney(std)}. Step 3: Check their offer.`;
+      let suggestedPrice = std;
+
+      if (mindset === 'multi') {
+        adviceClass = 'badge-ok';
+        suggestedPrice = Math.max(floor, std - 150);
+        adviceText = state.lang === 'ur'
+          ? `2+ باتھ رومز بنڈل! فی پارٹیشن AED 100–150 رعایت دے کر ڈن کریں (${fmtMoney(suggestedPrice)})۔`
+          : `Multi-bath bundle! Offer AED 100–150 off per unit (${fmtMoney(suggestedPrice)}) to lock all units today.`;
+      } else if (mindset === 'ready') {
+        adviceClass = 'badge-ok';
+        suggestedPrice = offer >= floor ? offer : std;
+        adviceText = state.lang === 'ur'
+          ? `کسٹمر تیار ہے! فوراً لوکیشن پن اور 50% ایڈوانس لے کر کنفرم کریں (${fmtMoney(suggestedPrice)})۔`
+          : `Ready to close! Confirm free measurement slot & 50% advance at ${fmtMoney(suggestedPrice)}.`;
+      } else if (offer > 0 && offer >= std) {
+        adviceClass = 'badge-ok';
+        suggestedPrice = offer;
+        adviceText = state.lang === 'ur'
+          ? `بہترین آفر! فوراً ${fmtMoney(offer)} پر ڈیل ڈن کریں۔`
+          : `Great offer! Accept ${fmtMoney(offer)} and book site measurement right away.`;
+      } else if (offer > 0 && offer >= floor) {
+        adviceClass = 'badge-today';
+        suggestedPrice = mid;
+        adviceText = state.lang === 'ur'
+          ? `محفوظ مارجن میں ہے! درمیانی آفر ${fmtMoney(mid)} دیں یا فوری کلوز کرنے کے لیے ${fmtMoney(offer)} پر ڈن کریں۔`
+          : `Above floor (${fmtMoney(floor)})! Counter at ${fmtMoney(mid)} — or accept ${fmtMoney(offer)} to close today.`;
+      } else if (offer > 0 && offer < floor) {
+        adviceClass = 'badge-overdue';
+        suggestedPrice = floor;
+        adviceText = state.lang === 'ur'
+          ? `آفر آپ کی آخری حد (${fmtMoney(floor)}) سے کم ہے! مٹیریل کوالٹی بتا کر ${fmtMoney(floor)} تک روکیں۔`
+          : `Below floor (${fmtMoney(floor)})! Justify 10mm tempered glass & hold firm at ${fmtMoney(floor)}.`;
+      } else if (mindset === 'price_high' || mindset === 'bargain') {
+        adviceClass = 'badge-today';
+        suggestedPrice = mid;
+        adviceText = state.lang === 'ur'
+          ? `کسٹمر کا بجٹ پوچھیں یا فوری کلوزنگ کے لیے ${fmtMoney(mid)} کی آفر دیں (آخری حد: ${fmtMoney(floor)})۔`
+          : `Ask their budget, or offer a special closing price of ${fmtMoney(mid)} (Floor: ${fmtMoney(floor)}).`;
+      } else if (mindset === 'family') {
+        adviceClass = 'badge-info';
+        suggestedPrice = std;
+        adviceText = state.lang === 'ur'
+          ? `نرم لہجے میں ڈیزائن لنک دوبارہ شیئر کریں اور 2 دن بعد فالو اپ کریں۔`
+          : `Send clean design summary for their family/contractor & schedule a 48h follow-up.`;
+      }
+
+      return `
+        <div class="gf-surface p-3 space-y-2.5" style="border-color: color-mix(in srgb, var(--primary) 35%, var(--border));">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-bold">${state.lang === 'ur' ? '🤝 ڈیل کلوزر اور ریٹ ایڈجسٹمنٹ' : '🤝 Deal Closer & Negotiation Helper'}</div>
+            <span class="gf-badge ${adviceClass}">${esc(fmtMoney(suggestedPrice))}</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">${state.lang === 'ur' ? 'منتخب ڈیزائن (#1 تا #10)' : 'Selected Design (#1–#10)'}</label>
+              <select class="gf-input text-xs py-1.5" onchange="selectLeadDesign('${l.id}', this.value)">
+                <option value="">${state.lang === 'ur' ? '— ابھی سلیکٹ نہیں ہوا —' : '— Not selected yet —'}</option>
+                ${Object.entries(DESIGN_SPECS).map(([id, spec]) => `
+                  <option value="${id}" ${Number(l.designId) === Number(id) ? 'selected' : ''}>#${id} ${esc(spec.title)} (${fmtMoney(spec.price)})</option>
+                `).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">${state.lang === 'ur' ? 'کلائنٹ کا مائنڈ سیٹ' : 'Client Mindset'}</label>
+              <select class="gf-input text-xs py-1.5" onchange="updateLeadField('${l.id}', 'mindset', this.value)">
+                ${MINDSETS.map(m => `<option value="${m.id}" ${mindset === m.id ? 'selected' : ''}>${esc(state.lang === 'ur' ? m.ur : m.en)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">${state.lang === 'ur' ? 'کلائنٹ کی آفر / بجٹ' : "Client's Offer / Budget"}</label>
+              <input type="number" class="gf-input text-xs py-1.5 tabular-nums" value="${esc(l.clientOffer || '')}" placeholder="e.g. 1600" onchange="updateLeadField('${l.id}', 'clientOffer', this.value ? Number(this.value) : 0)" />
+            </div>
+            <div>
+              <label class="text-xs text-[var(--muted-foreground)] block mb-1">${state.lang === 'ur' ? 'آخری کم از کم حد (خفیہ)' : 'Secret Floor Limit'}</label>
+              <input type="number" class="gf-input text-xs py-1.5 tabular-nums" value="${esc(floor)}" onchange="updateLeadField('${l.id}', 'floorPrice', this.value ? Number(this.value) : 0)" />
+            </div>
+          </div>
+
+          <div class="text-xs leading-relaxed p-2 rounded-lg" style="background: var(--background); border: 1px solid var(--card-border);">
+            ${esc(adviceText)}
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <button onclick="sendNegotiationWA('${l.id}', 'en', ${suggestedPrice})" class="gf-btn gf-btn-wa text-xs py-1.5 px-2.5">
+              ${ICONS.wa}<span>${state.lang === 'ur' ? `انگلش آفر بھیجیں (${fmtMoney(suggestedPrice)})` : `Send Offer (${fmtMoney(suggestedPrice)})`}</span>
+            </button>
+            <button onclick="sendNegotiationWA('${l.id}', 'ur', ${suggestedPrice})" class="gf-btn gf-btn-secondary text-xs py-1.5 px-2.5">
+              ${ICONS.wa}<span>${state.lang === 'ur' ? 'رومن اردو میں کلوز میسج' : 'Roman Urdu Counter'}</span>
+            </button>
+            <button onclick="sendDesignOnlyPriceWA('${l.id}')" class="gf-btn gf-btn-ghost text-xs py-1.5 px-2.5 sm:col-span-2">
+              ${ICONS.wa}<span>${state.lang === 'ur' ? 'صرف منتخب ڈیزائن کی قیمت بھیجیں' : 'Send Selected Design Price Only'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectLeadDesign(leadId, designIdStr) {
+      const l = state.leads.find(x => x.id === leadId);
+      if (!l) return;
+      if (!designIdStr) {
+        l.designId = '';
+        saveState();
+        openLeadDrawer(leadId);
+        return;
+      }
+      const id = Number(designIdStr);
+      const spec = DESIGN_SPECS[id];
+      if (!spec) return;
+      l.designId = id;
+      l.glassType = spec.glassType;
+      l.hardware = spec.hardware;
+      l.finish = spec.finish;
+      l.quoteAmount = spec.price;
+      l.floorPrice = spec.floor;
+      l.logs = l.logs || [];
+      l.logs.unshift({
+        ts: todayISO() + ' ' + new Date().toTimeString().slice(0, 5),
+        text: `Client selected Design #${id} (${spec.title}) — Standard quote ${fmtMoney(spec.price)}.`
+      });
+      saveState();
+      render();
+      openLeadDrawer(leadId);
+    }
+
+    function sendDesignOnlyPriceWA(leadId) {
+      const l = state.leads.find(x => x.id === leadId);
+      if (!l) return;
+      const spec = l.designId && DESIGN_SPECS[l.designId];
+      const designLabel = spec ? `Design #${l.designId} (${spec.title})` : t('type_' + l.glassType);
+      const price = l.quoteAmount || (spec ? spec.price : 1750);
+      const msg = `Salam ${l.name}! Great choice ✨\n\nFor *${designLabel}*, our price is *${fmtMoney(price)}* (includes 10mm tempered safety glass, hardware, supply & installation).\n\n📍 Please share your *Location / Area* (or bathroom photo) if you'd like us to arrange a FREE site measurement!\n\n📞 ${state.settings.ownerPhone} | ${state.settings.secondaryPhone || '+971 54 171 8435'}`;
+      openWhatsAppForLead(leadId, msg, `Sent selected design price: ${designLabel} (${fmtMoney(price)}).`);
+    }
+
+    function sendNegotiationWA(leadId, msgLang, targetPrice) {
+      const l = state.leads.find(x => x.id === leadId);
+      if (!l) return;
+      const spec = l.designId && DESIGN_SPECS[l.designId];
+      const label = spec ? `Design #${l.designId} (${spec.title})` : t('type_' + l.glassType);
+      let msg = '';
+      if (l.mindset === 'multi') {
+        msg = msgLang === 'ur'
+          ? `Salam ${l.name} bhai/madam! Kyunke aap ka 2+ bathrooms ka kaam hai, hum aapko special package rate *${fmtMoney(targetPrice)}* per partition de sakte hain (free measurement & installation included). Aaj site visit fix karein?`
+          : `Salam ${l.name}! Since you have multiple bathrooms, we can offer a special package rate of *${fmtMoney(targetPrice)}* per partition (incl. 10mm tempered glass, installation & FREE measurement). Shall we schedule our visit?`;
+      } else if (l.mindset === 'ready') {
+        msg = msgLang === 'ur'
+          ? `Bohat shukriya ${l.name}! Hum *${fmtMoney(targetPrice)}* mein *${label}* done kar dete hain ✅ Please apna exact location pin bhej dein taake free laser measurement aur 50% advance ke saath slot confirm ho jaye.`
+          : `Perfect ${l.name}! We confirm *${label}* at *${fmtMoney(targetPrice)}* ✅ Please share your exact location pin & preferred time so we can book your free laser measurement & reserve your slot!`;
+      } else {
+        msg = msgLang === 'ur'
+          ? `Salam ${l.name} bhai/madam! Aap ki request ka khayal rakhte hue *${label}* (10mm tempered glass + complete fitting) ke liye hamara special final offer *${fmtMoney(targetPrice)}* hai. Agar aaj final karein to free measurement slot book kar dein? 😊`
+          : `Salam ${l.name}! We truly value your inquiry 😊 For *${label}* (genuine 10mm tempered safety glass, heavy-duty hardware & full installation), the best special closing offer we can do today is *${fmtMoney(targetPrice)}*. Shall we book your FREE site measurement?`;
+      }
+      openWhatsAppForLead(leadId, msg, `Sent negotiation offer (${fmtMoney(targetPrice)}, ${l.mindset || 'standard'}).`);
     }
 
     function closeDrawer() {

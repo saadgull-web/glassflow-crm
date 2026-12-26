@@ -80,63 +80,75 @@ function saveStore(store) {
   fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2));
 }
 
-function calculateEstimate(cfg, userMsg) {
+const DESIGN_SPECS = {
+  1: { title: '3-Piece Fluted Sliding — Brushed Gold', price: 2200, floor: 1980 },
+  2: { title: '1 Fixed + 1 Sliding Door — Brushed Gold', price: 1750, floor: 1580 },
+  3: { title: 'Matte Black Framed Walk-In Partition (Small)', price: 750, floor: 680 },
+  4: { title: 'Brushed Gold Hinged Partition', price: 1750, floor: 1580 },
+  5: { title: '1 Fixed + 1 Sliding — Antique Bronze', price: 1750, floor: 1580 },
+  6: { title: 'Box Partition Hinged (100×80 / 100×90)', price: 1770, floor: 1600 },
+  7: { title: '1 Fixed + 1 Sliding — Copper Bronze', price: 1750, floor: 1580 },
+  8: { title: 'Matte Black Fixed Glass Screen (Large)', price: 1100, floor: 990 },
+  9: { title: 'Gold Hinged Partition — Full View', price: 1750, floor: 1580 },
+  10: { title: 'Matte Black Hinged Partition', price: 1750, floor: 1580 },
+};
+
+function detectDesign(userMsg) {
   const low = userMsg.toLowerCase();
-  if (/3[\s-]?piece|three[\s-]?piece|flut|reed|double/.test(low)) {
-    return { label: '3-Piece Sliding Partition', size: 'Standard', price: 2200 };
+  const numMatch = low.match(/(?:design\s*#?|#)\s*(10|[1-9])\b/);
+  if (numMatch && DESIGN_SPECS[Number(numMatch[1])]) {
+    const id = Number(numMatch[1]);
+    return { id, ...DESIGN_SPECS[id] };
   }
-  if (/box|corner|l[\s-]?shape|100\s*[x×*]\s*(80|90)/.test(low)) {
-    return { label: 'Box Partition — Hinged (100×80 / 100×90 cm)', size: '100×80 / 100×90 cm', price: 1770 };
-  }
-  if (/small\s*fix/.test(low)) {
-    return { label: 'Small Fixed Partition', size: 'Small', price: 750 };
-  }
-  if (/large\s*fix|big\s*fix/.test(low)) {
-    return { label: 'Large Fixed Partition', size: 'Large', price: 1100 };
-  }
-  if (/hinge|swing/.test(low)) {
-    return { label: 'Hinged Partition (Door + Fixed)', size: 'Standard', price: 1750 };
-  }
-  if (/sliding|slide/.test(low)) {
-    return { label: '1 Fixed + 1 Sliding Door', size: 'Standard', price: 1750 };
-  }
-  if (/fixed|partition|screen/.test(low)) {
-    return { label: 'Fixed Partition (Small / Large)', size: 'Small 750 / Large 1,100', price: 750 };
-  }
+  if (/3[\s-]?piece|three[\s-]?piece|flut|reed|double/.test(low)) return { id: 1, ...DESIGN_SPECS[1] };
+  if (/box|corner|l[\s-]?shape|100\s*[x×*]\s*(80|90)/.test(low)) return { id: 6, ...DESIGN_SPECS[6] };
+  if (/small\s*fix/.test(low)) return { id: 3, ...DESIGN_SPECS[3] };
+  if (/large\s*fix|big\s*fix/.test(low)) return { id: 8, ...DESIGN_SPECS[8] };
+  if (/hinge|swing/.test(low)) return { id: 4, ...DESIGN_SPECS[4] };
+  if (/sliding|slide/.test(low)) return { id: 2, ...DESIGN_SPECS[2] };
   return null;
 }
 
 function buildAutoReply(cfg, text) {
   const cur = cfg.currency || 'AED';
   const low = text.toLowerCase();
-  const parts = [`Salam! Thank you for contacting ${cfg.business || 'us'} ✨`];
-
-  if (cfg.automation.includeMedia && Array.isArray(cfg.automation.mediaItems) && cfg.automation.mediaItems.length) {
-    const links = cfg.automation.mediaItems.map((m) => `• [${m.type}] ${m.title}: ${m.url}`).join('\n');
-    parts.push(`📸 *Photos & Catalogue:*\n${links}`);
-  }
-
-  if (cfg.automation.includeAutoPrice && (/(\d{2,3})\s*[x×*]\s*(\d{2,3})/.test(low) || /price|rate|cost|quote|how much|box|sliding|hinge|fixed|3/.test(low))) {
-    const match = calculateEstimate(cfg, text);
-    if (match) {
-      parts.push(`💰 *${match.label}:*\n• Price: *${cur} ${match.price.toLocaleString('en-US')}* (supply + installation)`);
-    }
-    parts.push(
-      `📋 *Official Prices (${cur}):*\n` +
-      `• Small Fixed Partition: *${cur} 750*\n` +
-      `• Large Fixed Partition: *${cur} 1,100*\n` +
-      `• 1 Fixed + 1 Sliding Door: *${cur} 1,750*\n` +
-      `• Hinged Partition: *${cur} 1,750*\n` +
-      `• Box Partition Hinged (100×80 / 100×90): *${cur} 1,770*\n` +
-      `• 3-Piece Sliding Partition: *${cur} 2,200*`
-    );
-  }
-
+  const selected = detectDesign(text);
+  const isMulti = /(\b[2-9]\s*(bath|bathroom|shower|washroom|piece)|two\s*bath|three\s*bath|villa|multiple)/.test(low);
+  const isBargain = /(expensive|too high|discount|last price|final price|best price|reduce|kam|budget|offer|less|deal)/.test(low);
+  const offerMatch = low.match(/(?:budget|offer|pay|aed|dirham|around|max|only)\s*(?:is|of|around|about|:|=|-)?\s*(\d{3,4})|(\d{3,4})\s*(?:aed|dirham|dhs)/);
+  const clientOffer = offerMatch ? Number(offerMatch[1] || offerMatch[2]) : null;
   const hasLocation = /(dubai|jvc|marina|barsha|sharjah|ajman|abu dhabi|deira|mirdif|location|pin)/.test(low);
-  if (cfg.automation.askLocation && !hasLocation) {
-    parts.push('📍 For an exact quote & *FREE Site Measurement*, please send:\n1) Your *Location / Area* (or Google Maps pin)\n2) A quick photo of your bathroom\n3) Preferred time for visit');
-  } else if (hasLocation) {
-    parts.push('✅ Great! We cover your area for free laser measurement. Please share your building/villa number and preferred visit time!');
+
+  const parts = [];
+
+  if (isMulti) {
+    parts.push(`Salam! For *2+ bathrooms*, we offer a *special package discount* (AED 100–150 off per partition) + FREE laser measurement. Please share your location & Design # for each bathroom!`);
+  } else if (isBargain) {
+    const ref = selected || { id: 2, ...DESIGN_SPECS[2] };
+    if (clientOffer && clientOffer >= ref.price) {
+      parts.push(`Perfect! *${cur} ${clientOffer.toLocaleString('en-US')}* works great for *Design #${ref.id}*. Share your location pin to book your FREE measurement!`);
+    } else if (clientOffer && clientOffer >= ref.floor) {
+      const mid = Math.round((ref.price + clientOffer) / 2 / 10) * 10;
+      parts.push(`Thank you for your offer (${cur} ${clientOffer})! Standard rate for *Design #${ref.id}* is *${cur} ${ref.price}*. To confirm your slot today, our special counter-offer is *${cur} ${mid}*. Shall we book your free visit?`);
+    } else {
+      parts.push(`Thank you for asking! For *Design #${ref.id}*, we use genuine 10mm tempered safety glass + heavy-duty hardware & full warranty. Our best final price our team can offer is *${cur} ${ref.floor}*. Would you like to proceed?`);
+    }
+  } else if (selected) {
+    // Step 2: Quote ONLY the selected design!
+    parts.push(`Great choice! ✨ *Design #${selected.id}: ${selected.title}*\n💰 Price: *${cur} ${selected.price.toLocaleString('en-US')}* (supply + installation)`);
+    parts.push(`📍 Please share your *Location / Area* (or a quick bathroom photo) to book a FREE laser site measurement!`);
+  } else {
+    // Step 1: Photo-First! No upfront price dump
+    parts.push(`Salam! Thank you for contacting ${cfg.business || 'us'} ✨`);
+    if (cfg.automation.includeMedia && Array.isArray(cfg.automation.mediaItems) && cfg.automation.mediaItems.length) {
+      const links = cfg.automation.mediaItems.map((m) => `• [${m.type}] ${m.title}: ${m.url}`).join('\n');
+      parts.push(`📸 *Please check our 10 real shower glass designs:*\n${links}`);
+    }
+    parts.push(`Which design do you like? Reply with the *Design Number (#1 to #10)* and I will share the exact price for your bathroom! 😊`);
+  }
+
+  if (hasLocation) {
+    parts.push('✅ Great! We cover your area for free laser measurement. Share your building/villa number & best visit time!');
   }
 
   parts.push(`📞 Call/WhatsApp: ${cfg.ownerPhone || '+971 56 784 9171'} | ${cfg.secondaryPhone || '+971 54 171 8435'}`);

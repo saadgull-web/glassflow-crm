@@ -1,4 +1,4 @@
-const CACHE_NAME = 'emerald-shower-glass-v7';
+const CACHE_NAME = 'emerald-shower-glass-v8';
 const ASSETS = [
   './',
   './index.html',
