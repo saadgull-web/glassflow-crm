@@ -1002,9 +1002,11 @@
           includeAutoPrice: true,
           welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nHere are our latest shower glass designs & installation videos:\n{media_links}\n\n💰 *Starting Prices (10mm Tempered Safety Glass):*\n• Sliding Door: from {currency} 1,100\n• Hinged Frameless Door: from {currency} 950\n• Fixed Partition: from {currency} 650\n• L-Shape Enclosure: from {currency} 1,450\n\nFor an exact quote & *FREE Site Measurement*, please share:\n1️⃣ Your *Location / Area* (or Google Maps pin)\n2️⃣ Approximate bathroom *width* (or a quick photo)\n3️⃣ Preferred color (Matte Black / Gold / Chrome)\n\n📞 Call/WhatsApp: {owner_phone}`,
           mediaItems: [
-            { id: 'm1', type: 'Video', title: 'Frameless Sliding Shower Installation (30s Reel)', url: 'https://instagram.com/yourpage/sliding-reel' },
-            { id: 'm2', type: 'Photo', title: 'Matte Black & Brushed Gold Gallery (2026)', url: 'https://drive.google.com/your-shower-glass-gallery' },
-            { id: 'm3', type: 'PDF', title: 'Full Shower Glass Design Catalogue & Specs', url: 'https://drive.google.com/your-catalogue-pdf' }
+            { id: 'm1', type: 'Gallery', title: 'Emerald Shower Glass — Full Photo Catalogue (10 Real Designs)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery.html' },
+            { id: 'm2', type: 'Photo', title: 'Fluted Glass Double Sliding (Brushed Gold)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-9.jpg' },
+            { id: 'm3', type: 'Photo', title: 'Frameless Brushed Gold Sliding Door', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-3.jpg' },
+            { id: 'm4', type: 'Photo', title: 'Matte Black Walk-In Fixed Partition', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-1.jpg' },
+            { id: 'm5', type: 'Website', title: 'Emerald Builders Official Website', url: 'https://www.emeraldbuildersae.com' }
           ],
           rateCard: {
             sliding: { baseSqm: 520, minPrice: 1100 },
@@ -1088,6 +1090,8 @@
         if (!mergedSettings.ownerPhone || mergedSettings.ownerPhone === '+971 50 000 0000') {
           mergedSettings.ownerPhone = '+971 56 784 9171';
         }
+        const loadedMedia = Array.isArray(parsed.automation?.mediaItems) ? parsed.automation.mediaItems : base.automation.mediaItems;
+        const hasPlaceholderMedia = loadedMedia.some(m => /yourpage\/sliding-reel|your-shower-glass-gallery|your-catalogue-pdf/.test(m.url || ''));
         return {
           ...base,
           ...parsed,
@@ -1096,7 +1100,7 @@
             ...base.automation,
             ...(parsed.automation || {}),
             rateCard: { ...base.automation.rateCard, ...((parsed.automation && parsed.automation.rateCard) || {}) },
-            mediaItems: Array.isArray(parsed.automation?.mediaItems) ? parsed.automation.mediaItems : base.automation.mediaItems,
+            mediaItems: hasPlaceholderMedia ? base.automation.mediaItems : loadedMedia,
             sequence: Array.isArray(parsed.automation?.sequence) ? parsed.automation.sequence : base.automation.sequence,
           },
           templates: Array.isArray(parsed.templates) && parsed.templates.length ? parsed.templates : base.templates,
@@ -1820,17 +1824,39 @@
             </div>
             <button onclick="openAddMediaModal()" class="gf-btn gf-btn-primary text-xs py-1.5 px-2.5">${ICONS.plus}<span>${esc(t('addMedia'))}</span></button>
           </div>
+          <div class="gf-surface p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="gf-badge badge-ok">LIVE</span>
+                <span class="text-xs font-bold">${state.lang === 'ur' ? 'آپ کی 10 اصل تصاویر کا کیٹلاگ' : 'Your 10 Real Photos Catalogue'}</span>
+              </div>
+              <div class="flex gap-1.5">
+                <a href="./gallery.html" target="_blank" rel="noopener" class="gf-btn gf-btn-secondary text-xs py-1 px-2.5">${state.lang === 'ur' ? 'گیلری کھولیں' : 'Open Gallery'}</a>
+                <button onclick="copyText('https://saadgull-web.github.io/glassflow-crm/gallery.html')" class="gf-btn gf-btn-ghost text-xs py-1 px-2.5">${ICONS.copy}<span>${state.lang === 'ur' ? 'لنک کاپی' : 'Copy Link'}</span></button>
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              ${[9,3,1,5,4,2,7,8,6,10].map(n => `
+                <button type="button" onclick="copyText('https://saadgull-web.github.io/glassflow-crm/gallery/photo-${n}.jpg')" title="Tap to copy Photo #${n} link" class="aspect-[4/5] rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--background)] cursor-pointer p-0">
+                  <img src="./gallery/photo-${n}.jpg" alt="Design ${n}" class="w-full h-full object-cover hover:scale-105 transition" loading="lazy" />
+                </button>
+              `).join('')}
+            </div>
+          </div>
           <div class="space-y-2">
             ${a.mediaItems.length ? a.mediaItems.map((m, i) => `
               <div class="gf-surface p-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                   <div class="flex items-center gap-2 mb-0.5">
-                    <span class="gf-badge ${m.type === 'Video' ? 'badge-stage-followup' : m.type === 'PDF' ? 'badge-today' : 'badge-info'}">${esc(m.type)}</span>
+                    <span class="gf-badge ${m.type === 'Video' ? 'badge-stage-followup' : m.type === 'Gallery' ? 'badge-ok' : m.type === 'Website' ? 'badge-today' : 'badge-info'}">${esc(m.type)}</span>
                     <span class="text-xs font-semibold truncate">${esc(m.title)}</span>
                   </div>
                   <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(m.url)}</div>
                 </div>
-                <button onclick="removeMediaItem(${i})" class="gf-btn gf-btn-ghost p-1.5 shrink-0" title="Remove">${ICONS.trash}</button>
+                <div class="flex gap-1 shrink-0">
+                  <button onclick="copyText('${esc(m.url)}')" class="gf-btn gf-btn-ghost p-1.5" title="Copy URL">${ICONS.copy}</button>
+                  <button onclick="removeMediaItem(${i})" class="gf-btn gf-btn-ghost p-1.5" title="Remove">${ICONS.trash}</button>
+                </div>
               </div>
             `).join('') : `<div class="text-xs text-[var(--muted-foreground)] py-3 text-center">${esc(t('noMedia'))}</div>`}
           </div>

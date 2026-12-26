@@ -46,7 +46,10 @@ function loadConfig() {
       includeMedia: true,
       includeAutoPrice: true,
       askLocation: true,
-      mediaItems: [],
+      mediaItems: [
+        { id: 'm1', type: 'Gallery', title: 'Full Photo Catalogue (10 Real Designs)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery.html' },
+        { id: 'm2', type: 'Website', title: 'Emerald Builders Official Website', url: 'https://www.emeraldbuildersae.com' }
+      ],
       rateCard: {
         sliding: { baseSqm: 520, minPrice: 1100 },
         hinged: { baseSqm: 480, minPrice: 950 },

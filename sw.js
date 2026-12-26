@@ -1,7 +1,8 @@
-const CACHE_NAME = 'emerald-shower-glass-v3';
+const CACHE_NAME = 'emerald-shower-glass-v4';
 const ASSETS = [
   './',
   './index.html',
+  './gallery.html',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
