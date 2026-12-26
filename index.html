@@ -1003,21 +1003,22 @@
           askLocation: true,
           includeMedia: true,
           includeAutoPrice: true,
-          welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nHere are our latest shower glass designs & installation videos:\n{media_links}\n\n💰 *Starting Prices (10mm Tempered Safety Glass):*\n• Sliding Door: from {currency} 1,100\n• Hinged Frameless Door: from {currency} 950\n• Fixed Partition: from {currency} 650\n• L-Shape Enclosure: from {currency} 1,450\n\nFor an exact quote & *FREE Site Measurement*, please share:\n1️⃣ Your *Location / Area* (or Google Maps pin)\n2️⃣ Approximate bathroom *width* (or a quick photo)\n3️⃣ Preferred color (Matte Black / Gold / Chrome)\n\n📞 Call/WhatsApp: {owner_phone} | {secondary_phone}`,
+          welcomeMessage: `Salam / Hello! Thank you for contacting {business} ✨\n\nHere are our real shower glass designs & catalogue:\n{media_links}\n\n💰 *Official Prices (10mm Tempered Safety Glass):*\n• Small Fixed Partition: *{currency} 750*\n• Large Fixed Partition: *{currency} 1,100*\n• 1 Fixed + 1 Sliding Door: *{currency} 1,750*\n• Hinged Partition (Door + Fixed): *{currency} 1,750*\n• Box Partition Hinged (100×80 / 100×90): *{currency} 1,770*\n• 3-Piece Sliding Partition: *{currency} 2,200*\n\nFor an exact quote & *FREE Site Measurement*, please share:\n1️⃣ Your *Location / Area* (or Google Maps pin)\n2️⃣ Approximate bathroom *size* (or a quick photo)\n3️⃣ Preferred color (Matte Black / Gold / Bronze / Chrome)\n\n📞 Call/WhatsApp: {owner_phone} | {secondary_phone}`,
           mediaItems: [
             { id: 'm1', type: 'Gallery', title: 'Emerald Shower Glass — Full Photo Catalogue (10 Real Designs)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery.html' },
-            { id: 'm2', type: 'Photo', title: 'Fluted Glass Double Sliding (Brushed Gold)', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-9.jpg' },
-            { id: 'm3', type: 'Photo', title: 'Frameless Brushed Gold Sliding Door', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-3.jpg' },
-            { id: 'm4', type: 'Photo', title: 'Matte Black Walk-In Fixed Partition', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-1.jpg' },
+            { id: 'm2', type: 'Photo', title: '3-Piece Fluted Sliding (Brushed Gold) — AED 2,200', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-9.jpg' },
+            { id: 'm3', type: 'Photo', title: '1 Fixed + 1 Sliding Door (Brushed Gold) — AED 1,750', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-3.jpg' },
+            { id: 'm4', type: 'Photo', title: 'Box Partition Hinged 100×80/90 — AED 1,770', url: 'https://saadgull-web.github.io/glassflow-crm/gallery/photo-2.jpg' },
             { id: 'm5', type: 'Website', title: 'Emerald Builders Official Website', url: 'https://www.emeraldbuildersae.com' }
           ],
+          priceVersion: 2,
           rateCard: {
-            sliding: { baseSqm: 520, minPrice: 1100 },
-            hinged: { baseSqm: 480, minPrice: 950 },
-            fixed: { baseSqm: 360, minPrice: 650 },
-            walkin: { baseSqm: 430, minPrice: 850 },
-            lshape: { baseSqm: 580, minPrice: 1450 },
-            bifold: { baseSqm: 620, minPrice: 1500 },
+            sliding: { baseSqm: 580, minPrice: 1750 },
+            hinged: { baseSqm: 580, minPrice: 1750 },
+            fixed: { baseSqm: 420, minPrice: 750 },
+            walkin: { baseSqm: 480, minPrice: 1100 },
+            lshape: { baseSqm: 620, minPrice: 1770 },
+            bifold: { baseSqm: 720, minPrice: 2200 },
             mirror: { baseSqm: 290, minPrice: 450 },
           },
           sequence: [
@@ -1098,6 +1099,7 @@
         }
         const loadedMedia = Array.isArray(parsed.automation?.mediaItems) ? parsed.automation.mediaItems : base.automation.mediaItems;
         const hasPlaceholderMedia = loadedMedia.some(m => /yourpage\/sliding-reel|your-shower-glass-gallery|your-catalogue-pdf/.test(m.url || ''));
+        const needsPriceUpgrade = !parsed.automation || (parsed.automation.priceVersion || 1) < 2;
         return {
           ...base,
           ...parsed,
@@ -1105,8 +1107,12 @@
           automation: {
             ...base.automation,
             ...(parsed.automation || {}),
-            rateCard: { ...base.automation.rateCard, ...((parsed.automation && parsed.automation.rateCard) || {}) },
-            mediaItems: hasPlaceholderMedia ? base.automation.mediaItems : loadedMedia,
+            priceVersion: 2,
+            welcomeMessage: needsPriceUpgrade ? base.automation.welcomeMessage : (parsed.automation?.welcomeMessage || base.automation.welcomeMessage),
+            rateCard: needsPriceUpgrade
+              ? base.automation.rateCard
+              : { ...base.automation.rateCard, ...((parsed.automation && parsed.automation.rateCard) || {}) },
+            mediaItems: (hasPlaceholderMedia || needsPriceUpgrade) ? base.automation.mediaItems : loadedMedia,
             sequence: Array.isArray(parsed.automation?.sequence) ? parsed.automation.sequence : base.automation.sequence,
           },
           templates: Array.isArray(parsed.templates) && parsed.templates.length ? parsed.templates : base.templates,
@@ -2022,50 +2028,55 @@
 
     function generateBotReply(userMsg) {
       const low = String(userMsg || '').toLowerCase();
-      let gType = 'sliding';
-      if (/l[\s-]?shape|corner/.test(low)) gType = 'lshape';
-      else if (/hinge|swing|frameless/.test(low)) gType = 'hinged';
-      else if (/fixed|partition|panel/.test(low)) gType = 'fixed';
-      else if (/walk[\s-]?in/.test(low)) gType = 'walkin';
-      else if (/fold|bi[\s-]?fold/.test(low)) gType = 'bifold';
-      else if (/mirror|led/.test(low)) gType = 'mirror';
-
-      let finish = 'clear10';
-      if (/frost|acid/.test(low)) finish = 'frosted';
-      else if (/bronze|smoke|grey|gray|tint/.test(low)) finish = 'bronze';
-      else if (/flut|reed/.test(low)) finish = 'fluted';
-      else if (/low[\s-]?iron|ultra/.test(low)) finish = 'lowiron';
-
-      let hw = 'chrome';
-      if (/black|matte/.test(low)) hw = 'matte_black';
-      else if (/rose/.test(low)) hw = 'rose_gold';
-      else if (/gold/.test(low)) hw = 'brushed_gold';
-      else if (/nickel|silver/.test(low)) hw = 'brushed_nickel';
-
       const dimMatch = low.match(/(\d{2,3})\s*[x×*]\s*(\d{2,3})/);
       const hasLocation = /(dubai|jvc|marina|barsha|sharjah|ajman|abu dhabi|deira|mirdif|arjan|business bay|hills|location|pin)/.test(low);
+
+      let matched = null;
+      if (/3[\s-]?piece|three[\s-]?piece|flut|reed|double/.test(low)) {
+        matched = { label: '3-Piece Sliding Partition (incl. Fluted Glass)', price: 2200 };
+      } else if (/box|corner|l[\s-]?shape|100\s*[x×*]\s*(80|90)/.test(low)) {
+        matched = { label: 'Box Partition — Hinged (100×80 / 100×90 cm)', price: 1770 };
+      } else if (/small\s*fix/.test(low)) {
+        matched = { label: 'Small Fixed Partition', price: 750 };
+      } else if (/large\s*fix|big\s*fix/.test(low)) {
+        matched = { label: 'Large Fixed Partition', price: 1100 };
+      } else if (/hinge|swing/.test(low)) {
+        matched = { label: 'Hinged Partition (Door + Fixed Panel)', price: 1750 };
+      } else if (/sliding|slide/.test(low)) {
+        matched = { label: '1 Fixed + 1 Sliding Door', price: 1750 };
+      } else if (/fixed|partition|panel|walk[\s-]?in/.test(low)) {
+        matched = { label: 'Fixed Partition (Small AED 750 / Large AED 1,100)', price: 750 };
+      }
 
       let parts = [];
       parts.push(`Salam! Thank you for contacting ${state.settings.businessName} ✨`);
 
       if (state.automation.includeMedia && state.automation.mediaItems.length) {
-        parts.push(`📸 *Photos & Videos:*\n${mediaLinksText()}`);
+        parts.push(`📸 *Photos & Catalogue:*\n${mediaLinksText()}`);
       }
 
-      if (state.automation.includeAutoPrice && (dimMatch || /price|rate|cost|how much|quote|qeemat/.test(low))) {
-        const w = dimMatch ? Number(dimMatch[1]) : 140;
-        const h = dimMatch ? Number(dimMatch[2]) : 200;
-        const est = calculateEstimate(gType, finish, hw, w, h);
-        parts.push(`💰 *Estimated Price (${t('type_' + gType)}):*\n• Size: ${w}×${h} cm (${est.sqm} m²)\n• Glass: ${t('fin_' + finish)}\n• Hardware: ${t('hw_' + hw)}\n• Estimate: *${fmtMoney(est.price)}* (supply + installation)`);
+      if (state.automation.includeAutoPrice && (matched || dimMatch || /price|rate|cost|how much|quote|qeemat/.test(low))) {
+        if (matched) {
+          parts.push(`💰 *${matched.label}:*\n• Price: *${fmtMoney(matched.price)}* (supply + installation)`);
+        }
+        parts.push(
+          `📋 *Official Prices (${state.settings.currency}):*\n` +
+          `• Small Fixed Partition: *${fmtMoney(750)}*\n` +
+          `• Large Fixed Partition: *${fmtMoney(1100)}*\n` +
+          `• 1 Fixed + 1 Sliding Door: *${fmtMoney(1750)}*\n` +
+          `• Hinged Partition (Door + Fixed): *${fmtMoney(1750)}*\n` +
+          `• Box Partition Hinged (100×80 / 100×90): *${fmtMoney(1770)}*\n` +
+          `• 3-Piece Sliding Partition: *${fmtMoney(2200)}*`
+        );
       }
 
       if (state.automation.askLocation && !hasLocation) {
-        parts.push(`📍 To confirm an exact price & book a *FREE Site Measurement*, please send:\n1) Your *Location / Area* (or Google Maps pin)\n2) A quick photo of your bathroom\n3) Your preferred day/time`);
+        parts.push(`📍 To confirm an exact quote & book a *FREE Site Measurement*, please send:\n1) Your *Location / Area* (or Google Maps pin)\n2) A quick photo of your bathroom\n3) Your preferred day/time`);
       } else if (hasLocation) {
         parts.push(`✅ Great! We cover your area for *FREE laser measurement*. Please share your exact building name / villa number and best time so our team can visit you!`);
       }
 
-      parts.push(`(Auto follow-up scheduled in ${state.automation.sequence[1]?.delayHours || 24}h if no reply.)`);
+      parts.push(`📞 Call/WhatsApp: ${state.settings.ownerPhone} | ${state.settings.secondaryPhone || '+971 54 171 8435'}`);
       return parts.join('\n\n');
     }
 

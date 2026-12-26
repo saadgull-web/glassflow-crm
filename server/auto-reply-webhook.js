@@ -52,12 +52,12 @@ function loadConfig() {
         { id: 'm2', type: 'Website', title: 'Emerald Builders Official Website', url: 'https://www.emeraldbuildersae.com' }
       ],
       rateCard: {
-        sliding: { baseSqm: 520, minPrice: 1100 },
-        hinged: { baseSqm: 480, minPrice: 950 },
-        fixed: { baseSqm: 360, minPrice: 650 },
-        walkin: { baseSqm: 430, minPrice: 850 },
-        lshape: { baseSqm: 580, minPrice: 1450 },
-        bifold: { baseSqm: 620, minPrice: 1500 },
+        sliding: { baseSqm: 580, minPrice: 1750 },
+        hinged: { baseSqm: 580, minPrice: 1750 },
+        fixed: { baseSqm: 420, minPrice: 750 },
+        walkin: { baseSqm: 480, minPrice: 1100 },
+        lshape: { baseSqm: 620, minPrice: 1770 },
+        bifold: { baseSqm: 720, minPrice: 2200 },
         mirror: { baseSqm: 290, minPrice: 450 },
       },
       sequence: [
@@ -82,32 +82,28 @@ function saveStore(store) {
 
 function calculateEstimate(cfg, userMsg) {
   const low = userMsg.toLowerCase();
-  let gType = 'sliding';
-  if (/l[\s-]?shape|corner/.test(low)) gType = 'lshape';
-  else if (/hinge|swing|frameless/.test(low)) gType = 'hinged';
-  else if (/fixed|partition|panel/.test(low)) gType = 'fixed';
-  else if (/walk[\s-]?in/.test(low)) gType = 'walkin';
-  else if (/fold|bi[\s-]?fold/.test(low)) gType = 'bifold';
-  else if (/mirror|led/.test(low)) gType = 'mirror';
-
-  const dimMatch = low.match(/(\d{2,3})\s*[x×*]\s*(\d{2,3})/);
-  const w = dimMatch ? Number(dimMatch[1]) : 140;
-  const h = dimMatch ? Number(dimMatch[2]) : 200;
-  const sqm = (w / 100) * (h / 100);
-
-  let extraSqm = 0;
-  if (/frost|acid/.test(low)) extraSqm = 70;
-  else if (/bronze|smoke|grey|gray/.test(low)) extraSqm = 85;
-  else if (/flut|reed/.test(low)) extraSqm = 140;
-
-  let extraFlat = 0;
-  if (/black|matte/.test(low)) extraFlat = 150;
-  else if (/gold/.test(low)) extraFlat = 250;
-
-  const rate = (cfg.automation.rateCard && cfg.automation.rateCard[gType]) || { baseSqm: 480, minPrice: 950 };
-  const raw = sqm * (Number(rate.baseSqm) + extraSqm) + extraFlat;
-  const price = Math.max(Number(rate.minPrice), Math.round(raw / 10) * 10);
-  return { gType, w, h, sqm: sqm.toFixed(2), price };
+  if (/3[\s-]?piece|three[\s-]?piece|flut|reed|double/.test(low)) {
+    return { label: '3-Piece Sliding Partition', size: 'Standard', price: 2200 };
+  }
+  if (/box|corner|l[\s-]?shape|100\s*[x×*]\s*(80|90)/.test(low)) {
+    return { label: 'Box Partition — Hinged (100×80 / 100×90 cm)', size: '100×80 / 100×90 cm', price: 1770 };
+  }
+  if (/small\s*fix/.test(low)) {
+    return { label: 'Small Fixed Partition', size: 'Small', price: 750 };
+  }
+  if (/large\s*fix|big\s*fix/.test(low)) {
+    return { label: 'Large Fixed Partition', size: 'Large', price: 1100 };
+  }
+  if (/hinge|swing/.test(low)) {
+    return { label: 'Hinged Partition (Door + Fixed)', size: 'Standard', price: 1750 };
+  }
+  if (/sliding|slide/.test(low)) {
+    return { label: '1 Fixed + 1 Sliding Door', size: 'Standard', price: 1750 };
+  }
+  if (/fixed|partition|screen/.test(low)) {
+    return { label: 'Fixed Partition (Small / Large)', size: 'Small 750 / Large 1,100', price: 750 };
+  }
+  return null;
 }
 
 function buildAutoReply(cfg, text) {
@@ -117,12 +113,23 @@ function buildAutoReply(cfg, text) {
 
   if (cfg.automation.includeMedia && Array.isArray(cfg.automation.mediaItems) && cfg.automation.mediaItems.length) {
     const links = cfg.automation.mediaItems.map((m) => `• [${m.type}] ${m.title}: ${m.url}`).join('\n');
-    parts.push(`📸 *Photos & Videos:*\n${links}`);
+    parts.push(`📸 *Photos & Catalogue:*\n${links}`);
   }
 
-  if (cfg.automation.includeAutoPrice && (/(\d{2,3})\s*[x×*]\s*(\d{2,3})/.test(low) || /price|rate|cost|quote|how much/.test(low))) {
-    const est = calculateEstimate(cfg, text);
-    parts.push(`💰 *Estimated Price (${est.gType.toUpperCase()}):*\n• Size: ${est.w}×${est.h} cm (${est.sqm} m²)\n• Estimate: *${cur} ${est.price.toLocaleString('en-US')}* (supply + installation)`);
+  if (cfg.automation.includeAutoPrice && (/(\d{2,3})\s*[x×*]\s*(\d{2,3})/.test(low) || /price|rate|cost|quote|how much|box|sliding|hinge|fixed|3/.test(low))) {
+    const match = calculateEstimate(cfg, text);
+    if (match) {
+      parts.push(`💰 *${match.label}:*\n• Price: *${cur} ${match.price.toLocaleString('en-US')}* (supply + installation)`);
+    }
+    parts.push(
+      `📋 *Official Prices (${cur}):*\n` +
+      `• Small Fixed Partition: *${cur} 750*\n` +
+      `• Large Fixed Partition: *${cur} 1,100*\n` +
+      `• 1 Fixed + 1 Sliding Door: *${cur} 1,750*\n` +
+      `• Hinged Partition: *${cur} 1,750*\n` +
+      `• Box Partition Hinged (100×80 / 100×90): *${cur} 1,770*\n` +
+      `• 3-Piece Sliding Partition: *${cur} 2,200*`
+    );
   }
 
   const hasLocation = /(dubai|jvc|marina|barsha|sharjah|ajman|abu dhabi|deira|mirdif|location|pin)/.test(low);
@@ -132,6 +139,7 @@ function buildAutoReply(cfg, text) {
     parts.push('✅ Great! We cover your area for free laser measurement. Please share your building/villa number and preferred visit time!');
   }
 
+  parts.push(`📞 Call/WhatsApp: ${cfg.ownerPhone || '+971 56 784 9171'} | ${cfg.secondaryPhone || '+971 54 171 8435'}`);
   return parts.join('\n\n');
 }
 
