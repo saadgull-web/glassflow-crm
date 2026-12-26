@@ -365,6 +365,7 @@
             </svg>
           </div>
           <div class="min-w-0">
+            <div id="mobile-brand-label" class="md:hidden text-xs font-semibold truncate leading-tight" style="color: var(--primary);">Emerald Shower Glass</div>
             <h1 id="page-title" class="text-base md:text-lg font-bold leading-tight truncate">Today's Follow-ups</h1>
             <p id="page-subtitle" class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">Never miss a Facebook, Instagram, or WhatsApp customer again.</p>
           </div>
@@ -1317,6 +1318,8 @@
       document.documentElement.dir = state.lang === 'ur' ? 'rtl' : 'ltr';
 
       document.getElementById('brand-name-sidebar').textContent = state.settings.businessName || 'Emerald Shower Glass';
+      const mobileBrand = document.getElementById('mobile-brand-label');
+      if (mobileBrand) mobileBrand.textContent = state.settings.businessName || 'Emerald Shower Glass';
       document.getElementById('brand-sub-sidebar').textContent = t('appSub');
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.dataset.i18n);
