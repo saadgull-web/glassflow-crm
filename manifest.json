@@ -1,13 +1,13 @@
 {
-  "name": "GlassFlow CRM — Shower Glass Manager",
-  "short_name": "GlassFlow",
-  "description": "Shower glass lead management, auto-reply templates, price calculator, and daily follow-up tracker.",
+  "name": "Emerald Shower Glass — CRM",
+  "short_name": "Emerald Glass",
+  "description": "Emerald Shower Glass lead management, auto-reply templates, price calculator, and daily follow-up tracker.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0c2a52",
-  "theme_color": "#0c2a52",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
   "icons": [
     {
       "src": "./icons/icon-192.png",

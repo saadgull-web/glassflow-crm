@@ -38,7 +38,7 @@ function loadConfig() {
     return JSON.parse(fs.readFileSync(CONFIG_PATH, 'utf8'));
   }
   return {
-    business: 'Premium Shower Glass',
+    business: 'Emerald Shower Glass',
     currency: 'AED',
     automation: {
       enabled: true,

@@ -3,40 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GlassFlow CRM — Shower Glass Leads, Auto-Reply & Follow-Up Manager</title>
-  <meta name="description" content="Shower glass CRM for Facebook, Instagram, and WhatsApp leads with automated reply templates, price estimator, media library, and daily follow-up reminders." />
-  <meta name="theme-color" content="#0c2a52" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <title>Emerald Shower Glass — Leads, Auto-Reply & Follow-Up Manager</title>
+  <meta name="description" content="Emerald Shower Glass CRM for Facebook, Instagram, and WhatsApp leads with automated reply templates, price estimator, media library, and daily follow-up reminders." />
+  <meta name="theme-color" content="#064e3b" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f3faf7" media="(prefers-color-scheme: light)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="GlassFlow" />
+  <meta name="apple-mobile-web-app-title" content="Emerald Glass" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --background: #f4f7fb;
-      --content: #eaf0f7;
+      --background: #f3faf7;
+      --content: #e7f4ee;
       --card: #ffffff;
-      --sidebar: #edf2f8;
-      --border: #d5dfec;
-      --card-border: #e1e8f2;
-      --foreground: #0f172a;
-      --muted-foreground: #52627a;
-      --placeholder: #8493a8;
-      --code-foreground: #0c4a6e;
-      --primary: #0284c7;
+      --sidebar: #ebf6f1;
+      --border: #cce3d9;
+      --card-border: #dceee6;
+      --foreground: #0c1f18;
+      --muted-foreground: #466659;
+      --placeholder: #7a998c;
+      --code-foreground: #065f46;
+      --primary: #059669;
       --primary-foreground: #ffffff;
-      --secondary: #e2e8f0;
-      --secondary-foreground: #0f172a;
-      --accent: #0369a1;
-      --link: #0284c7;
+      --secondary: #dff1e9;
+      --secondary-foreground: #0c1f18;
+      --accent: #047857;
+      --link: #059669;
       --success: #16a34a;
       --warning: #d97706;
       --error: #dc2626;
-      --chart-1: #0284c7;
+      --chart-1: #059669;
       --chart-2: #0891b2;
       --chart-3: #d97706;
       --chart-4: #4f46e5;
@@ -45,26 +45,26 @@
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --background: #0b1220;
-        --content: #131c2e;
-        --card: #111a2b;
-        --sidebar: #0e1626;
-        --border: #25334a;
-        --card-border: #1d293d;
-        --foreground: #f1f5f9;
-        --muted-foreground: #94a3b8;
-        --placeholder: #64748b;
-        --code-foreground: #7dd3fc;
-        --primary: #38bdf8;
-        --primary-foreground: #082f49;
-        --secondary: #1e293b;
-        --secondary-foreground: #f1f5f9;
-        --accent: #7dd3fc;
-        --link: #38bdf8;
+        --background: #071410;
+        --content: #0e221b;
+        --card: #0c1d17;
+        --sidebar: #091813;
+        --border: #1d3c31;
+        --card-border: #163026;
+        --foreground: #ecf7f2;
+        --muted-foreground: #8fb3a4;
+        --placeholder: #5f8273;
+        --code-foreground: #6ee7b7;
+        --primary: #10b981;
+        --primary-foreground: #052e22;
+        --secondary: #153027;
+        --secondary-foreground: #ecf7f2;
+        --accent: #6ee7b7;
+        --link: #34d399;
         --success: #22c55e;
         --warning: #f59e0b;
         --error: #ef4444;
-        --chart-1: #38bdf8;
+        --chart-1: #10b981;
         --chart-2: #22d3ee;
         --chart-3: #f59e0b;
         --chart-4: #818cf8;
@@ -322,7 +322,7 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <div class="text-sm font-bold leading-tight truncate" id="brand-name-sidebar">GlassFlow CRM</div>
+          <div class="text-sm font-bold leading-tight truncate" id="brand-name-sidebar">Emerald Shower Glass</div>
           <div class="text-xs text-[var(--muted-foreground)] truncate" id="brand-sub-sidebar">Shower Glass Manager</div>
         </div>
       </div>
@@ -984,7 +984,7 @@
         filterSource: 'all',
         filterStage: 'all',
         settings: {
-          businessName: 'Premium Shower Glass',
+          businessName: 'Emerald Shower Glass',
           ownerPhone: '+971 50 000 0000',
           currency: 'AED',
           countryCode: '971',
@@ -1081,10 +1081,14 @@
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         const base = defaultState();
+        const mergedSettings = { ...base.settings, ...(parsed.settings || {}) };
+        if (!mergedSettings.businessName || mergedSettings.businessName === 'Premium Shower Glass') {
+          mergedSettings.businessName = 'Emerald Shower Glass';
+        }
         return {
           ...base,
           ...parsed,
-          settings: { ...base.settings, ...(parsed.settings || {}) },
+          settings: mergedSettings,
           automation: {
             ...base.automation,
             ...(parsed.automation || {}),
@@ -1291,7 +1295,7 @@
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === 'ur' ? 'rtl' : 'ltr';
 
-      document.getElementById('brand-name-sidebar').textContent = state.settings.businessName || 'GlassFlow CRM';
+      document.getElementById('brand-name-sidebar').textContent = state.settings.businessName || 'Emerald Shower Glass';
       document.getElementById('brand-sub-sidebar').textContent = t('appSub');
       document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.dataset.i18n);
